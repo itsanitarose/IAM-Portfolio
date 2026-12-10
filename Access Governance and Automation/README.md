@@ -71,6 +71,16 @@ Self-certification is prohibited. Privileged access must be reviewed by an indep
 
 #### 4. Access Decision Criteria
 
+| Decision | Criteria |
+|---|---|
+| Certify | Access aligns with current responsibilities and has a confirmed business justification. |
+| Revoke | Access is no longer required, authorised or appropriate. |
+| Escalate | Business justification is unclear, ownership is unconfirmed or removal could disrupt critical operations. |
+
+Temporary access requires documented approval and an expiry date.
+
+High-risk access with unclear justification must be prioritised for investigation before a final decision is made.
+
 #### 5. Remediation Deadlines
 
 #### 6. Evidence Retention
