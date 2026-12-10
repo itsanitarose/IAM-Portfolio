@@ -24,21 +24,40 @@ The objectives are to:
 
 ## Architecture
 
+
+
 ## Implementation
 
 ### 1. Access Review Process Design
 
-#### Review Scope
+Designing a risk-based user access review process covering review frequency, accountability, certification decisions and remediation requirements.
 
-#### Review Frequency
+<details>
+<summary><b>Access Review Procedure (click to view)</b></summary>
 
-#### Review Ownership
+#### 1. Review Scope
 
-#### Access Decision Criteria
+The review focuses on user access within the existing Microsoft Entra ID environment.
 
-#### Remediation Deadlines
+- User account status and activity.
+- Security group memberships.
+- Administrative role assignments.
+- Access alignment with current job responsibilities.
+- Continued business justification for existing permissions.
 
-#### Evidence Retention
+#### 2. Review Frequency
+
+#### 3. Review Ownership
+
+#### 4. Access Decision Criteria
+
+#### 5. Remediation Deadlines
+
+#### 6. Evidence Retention
+
+</details>
+
+<br>
 
 ### 2. Automated Identity Data Collection
 
