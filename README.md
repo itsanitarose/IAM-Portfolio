@@ -1,49 +1,70 @@
-# Anita Rose | IAM Lab Portfolio
+# Anita Rose: IAM Portfolio
 
 A practical Identity & Access Management portfolio focused on securing and governing human and non-human identities across on-premises, cloud and AI environments.
 
 Each project documents the implementation, security decisions, testing and findings using controlled lab environments and synthetic data.
 
-<BR>
+<br>
+
+## Start Here
+
+[PowerShell Identity Lifecycle Automation](./PowerShell%20Identity%20Lifecycle%20Automation/) is a good place to start.
+
+I developed and tested four PowerShell scripts to manage account provisioning, role changes, offboarding and inactive account reporting.
+
+During testing, the mover script removed an employee's previous group membership, but the verification check continued to report obsolete access. Rather than bypassing the security check, I investigated the discrepancy and corrected the verification logic.
+
+**Completing an access change and verifying its outcome are two separate things.**
+
+<br>
 
 ## 📁 Featured Projects
 
 | Project | Focus | Outcome |
 |---|---|---|
-| [Active Directory Lab](./Active%20Directory%20Lab/)| Directory administration and Group Policy | Built a domain with 10 users, 4 OUs, 4 security groups and baseline security policies |
-| [PowerShell Identity Lifecycle Automation](./PowerShell%20Identity%20Lifecycle%20Automation/)| Identity lifecycle automation | Developed and tested joiner, mover, leaver and inactive account reporting scripts |
-| [Entra ID Conditional Access Design](./Entra%20ID%20Conditional%20Access%20Design/)| Cloud identity and access security | Designed and configured a Conditional Access policy in report-only mode |
-| [Entra ID Identity Access Review](./Entra%20ID%20Identity%20Access%20Review) | Access auditing, risk assessment and least privilege | Reviewed 7 identities and 2 security groups, identified 4 security risks and recommended prioritised remediation |
-| **Access Governance & Automation** | Access certification, review processes and Microsoft Graph automation | In Progress|
+| [Active Directory Lab](./Active%20Directory%20Lab/) | Directory administration and Group Policy | Built a domain with 10 users, 4 OUs, 4 security groups and baseline security policies |
+| [PowerShell Identity Lifecycle Automation](./PowerShell%20Identity%20Lifecycle%20Automation/) | Identity lifecycle automation | Developed and tested joiner, mover, leaver and inactive account reporting scripts |
+| [Entra ID Conditional Access Design](./Entra%20ID%20Conditional%20Access%20Design/) | Cloud identity and access security | Configured a Conditional Access policy in report-only mode |
+| [Entra ID Identity Access Review](./Entra%20ID%20Identity%20Access%20Review/) | Access auditing, risk assessment and least privilege | Reviewed 7 identities and 2 security groups, identified 4 security risks and recommended prioritised remediation |
+| [Access Governance & Automation](./Access%20Governance%20and%20Automation/) | Access certification, review processes and Microsoft Graph automation | In progress |
 | **Non-Human Identity Security** | Service account and application identity inventory, privilege assessment and remediation planning | Planned |
 
-<BR>
+<br>
 
-## Technical Skills
+## IAM Skills Matrix
 
-- Active Directory administration
-- Identity lifecycle automation
-- Conditional Access policy design
-- Access reviews and least privilege
-- Non-human identity governance
-- Identity and access audit reporting
-- Security risk assessment and evidence based documentation
+Mapping the capabilities demonstrated across my hands-on labs and scenario-based case studies to common requirements identified in IAM Analyst job advertisements.
 
-<BR>
+[View IAM Skills Matrix](./IAM%20Job%20Requirement.md)
 
-## Lab Environment
+<br>
 
-`Windows Server` · `Active Directory` · `Microsoft Entra ID` · `PowerShell` 
+## Tools & Environment
 
-<BR>
+| Purpose | Technology |
+|---|---|
+| On-premises identity infrastructure | Windows Server 2022 |
+| Directory administration and access management | Active Directory Domain Services |
+| Domain security policies | Group Policy |
+| Cloud identity and access management | Microsoft Entra ID |
+| Identity lifecycle automation and reporting | PowerShell |
+| Lab virtualisation | Oracle VirtualBox |
+| Architecture and process diagrams | Draw.io |
 
+<br>
 
+## IAM Case Studies
+
+Alongside my technical labs, I work through realistic IAM tickets covering access governance, authentication, troubleshooting, incident response and non-human identity security.
+
+[Explore IAM Case Studies](https://github.com/itsanitarose/IAM-Case-Studies)
+
+<br>
 
 ## Author
 
-**Anita Rose**  
+**Anita Rose**
 
-IAM Analyst | Identity & Access Mgmt · Entra ID · Active Directory · PowerShell  
-
+IAM Analyst | Identity & Access Mgmt · Entra ID · Active Directory · PowerShell
 
 [LinkedIn](https://www.linkedin.com/in/itsanitarose/) · [Substack](https://theiamstudio.substack.com/) · [GitHub](https://github.com/itsanitarose)
