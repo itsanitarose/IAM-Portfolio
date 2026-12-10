@@ -58,6 +58,17 @@ Review frequency is based on access sensitivity and potential business impact. I
 
 #### 3. Review Ownership
 
+| Role | Responsibility |
+|---|---|
+| Line Manager | Confirm access aligns with current job responsibilities. |
+| Resource Owner | Validate business justification for access to their resources. |
+| CISO or Delegated Security Owner | Certify privileged access. |
+| IAM Analyst | Coordinate reviews, implement approved changes and verify outcomes. |
+
+Access retained outside an employee's current role requires approval from both the line manager and resource owner.
+
+Self-certification is prohibited. Privileged access must be reviewed by an independent, authorised reviewer.
+
 #### 4. Access Decision Criteria
 
 #### 5. Remediation Deadlines
