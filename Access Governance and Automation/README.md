@@ -1,14 +1,13 @@
 
 # Access Governance & Automation
 
+**Environment:** Microsoft Entra ID (P2) · PowerShell · Microsoft Graph
+
+**Outcome:** In progress.
+
 ## Security Objective
 
-
 ## Architecture
-
-
-## Lab Environment
-
 
 ## Implementation
 
@@ -26,36 +25,26 @@
 
 #### Evidence Retention
 
-
 ### 2. Automated Identity Data Collection
-
 
 ### 3. Access Risk Detection
 
-
 ### 4. Access Review & Certification
-
 
 ### 5. Remediation & Verification
 
-
 ### 6. Compliance Reporting
 
-
 ## Testing & Findings
-
 
 ## Evidence
 
 | Screenshot | What it demonstrates |
 |---|---|
 
-
 ## What I Learned
 
-
 ## What I'd Improve
-
 
 ---
 
