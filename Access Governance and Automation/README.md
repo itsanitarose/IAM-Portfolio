@@ -47,6 +47,15 @@ The review focuses on user access within the existing Microsoft Entra ID environ
 
 #### 2. Review Frequency
 
+| Review Type | Frequency |
+|---|---|
+| Standard user access | Quarterly |
+| Privileged access review | Monthly |
+| Privileged access recertification | Quarterly |
+| Event-driven review | Role changes, access expiry or changes in risk |
+
+Review frequency is based on access sensitivity and potential business impact. In a production environment, the schedule would also consider regulatory requirements, data sensitivity and operational needs.
+
 #### 3. Review Ownership
 
 #### 4. Access Decision Criteria
