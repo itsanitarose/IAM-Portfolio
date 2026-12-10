@@ -1,0 +1,8 @@
+displayName,userType,accountEnabled,createdDateTime,department,jobTitle,onPremisesSyncEnabled,identitySource,lastSignInDateTime,lastNonInteractiveSignInDateTime,lastSuccessfulSignInDateTime
+Alice Morgan,Member,True,2026-11-25T17:52:26Z,,,,Tenant user principal name,,,
+Anita Rose,Member,True,2026-11-25T08:43:31Z,,,,External Microsoft account,2026-12-08T15:00:26Z,2026-12-08T18:15:03Z,2026-12-08T18:15:03Z
+Emma Clarke,Member,True,2026-11-25T17:55:14Z,,,,Tenant user principal name,,,
+IAM Admin,Member,True,2026-11-26T12:33:11Z,,,,Tenant user principal name,2026-12-08T15:23:20Z,2026-12-08T17:17:58Z,2026-12-08T17:17:58Z
+James Wilson,Member,True,2026-11-25T17:54:38Z,,,,Tenant user principal name,,,
+Olivia Brown,Member,True,2026-11-25T17:55:54Z,,,,Tenant user principal name,,,
+Sarah Mitchell,Member,True,2026-11-25T17:56:31Z,,,,Tenant user principal name,,,

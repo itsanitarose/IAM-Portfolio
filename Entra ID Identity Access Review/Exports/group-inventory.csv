@@ -1,0 +1,3 @@
+displayName,groupType,membershipType,source,mailEnabled,onPremisesSyncEnabled
+Finance-Readers,Security,assigned,Cloud,False,
+HR-Admins,Security,assigned,Cloud,False,

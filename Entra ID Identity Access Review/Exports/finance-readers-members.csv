@@ -1,0 +1,4 @@
+displayName,objectType,userType,isUser,isGroup,isGuest
+Alice Morgan,user,Member,True,False,False
+James Wilson,user,Member,True,False,False
+Sarah Mitchell,user,Member,True,False,False
