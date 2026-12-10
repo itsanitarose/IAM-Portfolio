@@ -5,7 +5,22 @@
 
 **Outcome:** In progress.
 
+<br>
+
 ## Security Objective
+
+Building on my previous Entra ID access review, this project aims to establish a repeatable access review process supported by PowerShell and Microsoft Graph automation.
+
+The objectives are to:
+
+- Identify excessive, outdated and unjustified access.
+- Prevent privilege creep throughout the identity lifecycle.
+- Establish risk-based review frequencies and clear accountability.
+- Ensure access is retained or removed based on business need.
+- Automate identity data collection and compliance reporting.
+- Verify remediation outcomes and maintain traceable audit evidence.
+
+<br>
 
 ## Architecture
 
