@@ -83,6 +83,15 @@ High-risk access with unclear justification must be prioritised for investigatio
 
 #### 5. Remediation Deadlines
 
+| Scenario | Deadline | Required Action |
+|---|---|---|
+| Confirmed terminated employee | Immediately, within 1 hour | Disable account, revoke sessions and investigate post-termination activity. |
+| Unnecessary privileged access | Within 24 hours | Validate dependencies and alternative administrative access before revoking privileges. |
+| Excessive standard user access | Within 5 working days | Remove unjustified permissions and verify the resulting access. |
+| Expired temporary access | At expiry | Automatically revoke additional permissions and verify removal within 1 hour. |
+
+Remediation deadlines are risk-based. Suspected account compromise requires immediate escalation and containment, regardless of the standard deadline.
+
 #### 6. Evidence Retention
 
 </details>
