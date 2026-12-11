@@ -30,10 +30,10 @@ The objectives are to:
 
 ### 1. Access Review Process Design
 
-Designing a risk-based user access review process covering review frequency, accountability, certification decisions and remediation requirements.
+Designed a risk-based user access review process covering review frequency, accountability, certification decisions and remediation requirements.
 
 <details>
-<summary><b>Access Review Procedure (click to view)</b></summary>
+<summary><b>🔹 Click to view</b></summary>
 
 #### 1. Review Scope
 
