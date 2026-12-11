@@ -2,9 +2,9 @@
 
 ## Overview
 
-Building on my [Active Directory Identity Management Lab](../Active%20Directory%20Lab/), I developed PowerShell workflows to manage employee identities throughout their lifecycle.
+Building on my [Active Directory Lab](../Active%20Directory%20Lab/), this project uses PowerShell to automate employee onboarding, role changes and offboarding.
 
-The project automates onboarding, role changes and offboarding using approved role mappings, with safeguards against unintended access changes. It also includes read-only reporting to support access reviews.
+It also includes inactive account reporting to support periodic access reviews.
 
 ## Architecture
 
