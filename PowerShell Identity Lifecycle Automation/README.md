@@ -18,15 +18,10 @@ The joiner, mover and leaver scripts manage account provisioning, role-based gro
 
 ## Lab Environment
 
-- Windows Server 2022
-- Active Directory Domain Services
-- Domain: `iamstudio.test`
-- Windows PowerShell 5.1
-- PowerShell ISE
-- Visual Studio Code (Web)
-- Oracle VirtualBox
+- **Identity platform:** Active Directory (`iamstudio.test`)
+- **Infrastructure:** Windows Server 2022 · Oracle VirtualBox
+- **Automation:** Windows PowerShell 5.1 · Active Directory module
 
-Run the scripts in the lab using the Active Directory PowerShell module and an account authorised to perform the requested operations.
 
 <BR>
 
