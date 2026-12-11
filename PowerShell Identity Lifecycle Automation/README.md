@@ -10,7 +10,9 @@ It also includes inactive account reporting to support periodic access reviews.
 
 ![Identity lifecycle automation workflow](Diagrams/identity-lifecycle-workflow.png)
 
-Each workflow uses the same Active Directory environment. The scripts validate inputs, perform the intended changes or queries and record the results for verification or manual review.
+The architecture consists of four PowerShell scripts operating within the same Active Directory environment.
+
+The joiner, mover and leaver scripts manage account provisioning, role-based group memberships and account deprovisioning, with audit logs recording the outcomes. The reporting script identifies accounts inactive for 90 days and exports the findings to a CSV for manual access review.
 
 <BR>
 
