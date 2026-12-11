@@ -38,7 +38,7 @@ The joiner, mover and leaver scripts manage account provisioning, role-based gro
 
 ## Role-Based Access
 
-Department determines where the account lives in Active Directory. Department and job title together determine group membership.
+Department determines the organisational unit (OU), while department and job title determine security group membership.
 
 | Department | Job Title | Security Group |
 |---|---|---|
