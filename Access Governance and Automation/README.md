@@ -94,6 +94,19 @@ Remediation deadlines are risk-based. Suspected account compromise requires imme
 
 #### 6. Evidence Retention
 
+| Evidence | Purpose |
+|---|---|
+| Access inventory | Establish access before the review. |
+| Review decisions | Record decisions, justification and reviewer approval. |
+| Remediation records | Document changes, timestamps and responsible individuals. |
+| Verification results | Confirm that approved access changes were completed. |
+
+Evidence is retained for three years, subject to applicable legal and contractual requirements.
+
+Records must be encrypted, access-restricted and protected against unauthorised modification. Reviewers must not be able to alter completed certification records.
+
+
+
 </details>
 
 <br>
