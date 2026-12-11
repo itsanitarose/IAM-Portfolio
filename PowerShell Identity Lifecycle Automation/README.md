@@ -49,17 +49,6 @@ Department determines the organisational unit (OU), while department and job tit
 
 <BR>
 
-## What This Project Demonstrates
-
-- Identity lifecycle automation and approved role-based access.
-- Secure handling of temporary credentials.
-- Duplicate prevention and repeat-safe execution in tested scenarios.
-- Account and group membership verification.
-- Change previews using `-WhatIf`.
-- Error handling and manual review.
-- Audit logging and read-only identity reporting.
-
-<BR>
 
 ## Implementation
 
