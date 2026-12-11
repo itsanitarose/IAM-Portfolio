@@ -26,13 +26,8 @@ The objectives are to:
 
 <BR>
 
-## Development Approach
 
-Version 1 (V1) focuses on establishing and validating the manual access review process.
 
-Future versions will introduce automation for data collection, review reminders, approved remediation and verification to reduce operational effort and human error.
-
-<BR>
 
 ## Implementation
 
@@ -119,7 +114,7 @@ Records must be encrypted, access-restricted and protected against unauthorised 
 
 <br>
 
-### 2. Identity Data Collection
+### 2. Automated Identity Data Collection
 
 
 ### 3. Access Risk Detection
