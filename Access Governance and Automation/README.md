@@ -1,24 +1,18 @@
 
-# Access Governance & Automation
+# Access Review Process
 
-**Environment:** Microsoft Entra ID (P2) · PowerShell · Microsoft Graph
-
-**Outcome:** In progress.
-
-<br>
+**Lab Environment:** `Microsoft Entra ID (P2)` · `PowerShell` · `Microsoft Graph`
 
 ## Security Objective
 
-Building on my previous Entra ID access review, this project aims to establish a repeatable access review process supported by PowerShell and Microsoft Graph automation.
+Building on my previous Entra ID access review, this project aims to establish and execute a repeatable access review process.
 
 The objectives are to:
 
 - Identify excessive, outdated and unjustified access.
-- Prevent privilege creep throughout the identity lifecycle.
-- Establish risk-based review frequencies and clear accountability.
+- Establish review frequencies and clear accountability.
 - Ensure access is retained or removed based on business need.
-- Automate identity data collection and compliance reporting.
-- Verify remediation outcomes and maintain traceable audit evidence.
+- Verify remediation outcomes and maintain audit evidence.
 
 <br>
 
@@ -26,7 +20,17 @@ The objectives are to:
 
 <BR>
 
+## Results at a Glance
 
+| Activity | Outcome |
+|--|--|
+| Access review process design | Review scope, frequency, ownership and decision criteria defined |
+| Access data collection | In progress |
+| Access review campaign | Pending |
+| Remediation and verification | Pending |
+| Review documentation | Pending |
+
+<br>
 
 
 ## Implementation
