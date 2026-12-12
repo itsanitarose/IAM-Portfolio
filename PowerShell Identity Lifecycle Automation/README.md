@@ -2,11 +2,17 @@
 
 **Lab Environment:** `Windows Server 2022` · `Active Directory` · `Windows PowerShell 5.1` · `Oracle VirtualBox`
 
+<BR>
+
 Building on my [Active Directory Lab](../Active%20Directory%20Lab/), I wrote four PowerShell scripts that automate the joiner, mover and leaver (JML) lifecycle and report inactive accounts for access reviews.
 
-I tested each one in my `iamstudio.test` domain. The three scripts that change accounts write a CSV audit log, and the reporting script exports a CSV report.
+I tested all four scripts in my `iamstudio.test` domain. The joiner, mover and leaver scripts generate CSV audit logs, while the inactive account script exports a CSV report for access reviews.
+
+<BR>
 
 ![Identity lifecycle automation workflow](Diagrams/identity-lifecycle-workflow.png)
+
+<BR>
 
 ## Results at a Glance
 
@@ -16,6 +22,8 @@ I tested each one in my `iamstudio.test` domain. The three scripts that change a
 | [mover.ps1](mover.ps1) | Moves an employee to a new role and removes access from the old one | Ethan Reed moved from Finance to IT; old access removed, new access verified |
 | [leaver.ps1](leaver.ps1) | Disables the account, removes its direct group memberships and moves it to a Disabled OU | Sophia King offboarded; account kept, not deleted |
 | [inactive-accounts.ps1](inactive-accounts.ps1) | Reports enabled accounts meeting the 90-day inactivity threshold without modifying Active Directory | 17 accounts scanned; CSV report verified |
+
+<BR>
 
 ## How I Approached It
 
@@ -36,6 +44,8 @@ The joiner and mover only grant access through this approved mapping of departme
 | Marketing | Marketing Editor | Marketing-Editors |
 
 The reporting script works differently. It is read only, so it makes no changes, has no preview mode and writes no audit log. It exports a CSV report for manual review.
+
+<BR>
 
 ## 1. Joiner
 
@@ -62,6 +72,8 @@ The script reads new starters from a simulated HR CSV, creates each account in t
 | [Audit logging](screenshots/08-audit-log-verification.png) | Ten audit records captured |
 
 </details>
+
+<BR>
 
 ## 2. Mover
 
@@ -97,6 +109,8 @@ When someone changes role, their identity stays the same but their access must c
 
 </details>
 
+<BR>
+
 ## 3. Leaver
 
 The script disables the account first, then removes its direct group memberships and moves it to a Disabled OU. The account is kept, not deleted, so it can still be audited.
@@ -129,6 +143,8 @@ The script disables the account first, then removes its direct group memberships
 
 </details>
 
+<BR>
+
 ## 4. Inactive Account Report
 
 Unused accounts that stay enabled are an easy target. The script identifies enabled accounts that meet the 90-day inactivity threshold and exports them to CSV for manual review. It checks the latest recorded logon across domain controllers, using the account creation date if no logon is recorded. It is read only and makes no changes to Active Directory. The threshold can be changed with `-InactiveDays`.
@@ -153,12 +169,16 @@ My lab was too new for any account to reach 90 days, so I also ran a test mode w
 
 </details>
 
+<BR>
+
 ## Limitations and Next Steps
 
 - **Joiner:** I still need to test failures that happen after an account is created.
 - **Mover:** removing old access before granting new access can briefly leave someone unable to work if the change fails. If nested membership of an obsolete role group is detected after direct membership removal, the script can withhold new access while obsolete access remains. I plan to check for indirect membership before making changes. I also need to test a complete single run, including whether unrelated direct group memberships are kept.
 - **Leaver:** disabling an account prevents new authentication once the change takes effect, but existing sessions and issued tickets may remain valid. I want to investigate this as part of full offboarding.
 - **Report:** detection of genuinely inactive accounts is untested. Inactivity alone does not justify removing access, so accounts are reviewed before any action.
+
+<BR>
 
 ## What I Learned
 
