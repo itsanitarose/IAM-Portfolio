@@ -143,9 +143,9 @@ Every check must have a reason to exist. Before writing the script, I defined th
 
 The script will also collect group memberships and role assignments to support manual review of existing access.
 
-It will collect data directly from Entra ID using Microsoft Graph PowerShell and export CSV reports. It will be read-only. A failed data collection check must not be treated as an absence of risk.
+It will collect data directly from Entra ID using Microsoft Graph PowerShell and export CSV reports. It will be read-only. If the script cannot retrieve the required data, it reports an error rather than marking the check as passed.
 
-The script flags potential risks. It does not decide whether access should be removed. That decision requires an understanding of the user's responsibilities, business needs and the consequences of removing access.
+The script flags potential risks. It doesn't decide whether to remove access. That requires human judgment, an understanding of the user's role, business needs and the consequences of removing access.
 
 ### Script & Testing
 
