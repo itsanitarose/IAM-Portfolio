@@ -12,13 +12,9 @@ On 12 December 2026, I ran the script against seven enabled lab accounts. It fou
 
 ## Review Process
 
-```mermaid
-flowchart LR
-    A["Process Design"] --> B["Collect & Flag"]
-    B --> C["Review & Decide"]
-    C --> D["Remediate & Verify"]
-    D --> E["Retain Evidence"]
-```
+![Read-only PowerShell checks produce four CSV reports for reviewers to certify, revoke or escalate access.](./Diagrams/workflow.png)
+
+[Editable draw.io diagram](./Diagrams/workflow.drawio)
 
 <br>
 
