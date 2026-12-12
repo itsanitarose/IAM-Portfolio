@@ -1,46 +1,49 @@
-
 # Entra ID Access Review Process & Automation
 
 **Lab Environment:** `Microsoft Entra ID (P2)` · `PowerShell` · `Microsoft Graph`
 
 ## Security Objective
 
-Building on my previous Entra ID access review, this project aims to establish and execute a repeatable access review process.
+Building on my previous Entra ID access review, this project aims to establish a repeatable access review process supported by PowerShell and Microsoft Graph automation.
 
 The objectives are to:
 
-- Identify excessive, outdated and unjustified access.
-- Establish review frequencies and clear accountability.
-- Ensure access is retained or removed based on business need.
+- Define what gets reviewed, how often and by whom.
+- Automate the collection of identity and access data.
+- Identify and flag potential access risks.
+- Assess whether existing access remains appropriate and justified.
 - Verify remediation outcomes and maintain audit evidence.
 
 <br>
 
 ## Architecture
 
-<BR>
+```mermaid
+flowchart LR
+    A["Process Design"] --> B["Collect & Flag"]
+    B --> C["Review & Decide"]
+    C --> D["Remediate & Verify"]
+    D --> E["Retain Evidence"]
+```
+
+<br>
 
 ## Results at a Glance
 
 | Activity | Outcome |
-|--|--|
-| Access review process design | Review scope, frequency, ownership and decision criteria defined |
-| Access data collection | In progress |
-| Access review campaign | Pending |
-| Remediation and verification | Pending |
-| Review documentation | Pending |
+|---|---|
+| Access review process design | Review scope, frequency, ownership, decision criteria and remediation deadlines defined |
+| Access review automation | Four review checks defined; script development and testing pending |
+| Access review execution | Pending |
 
 <br>
 
-
-## Implementation
-
-### 1. Access Review Process Design
+## 1. Access Review Process Design
 
 Designed a risk-based user access review process covering review frequency, accountability, certification decisions and remediation requirements.
 
 <details>
-<summary><b>🔹 Click to view</b></summary>
+<summary><b>View Process Design (Click to view)</b></summary>
 
 #### 1. Review Scope
 
@@ -112,33 +115,81 @@ Evidence is retained for three years, subject to applicable legal and contractua
 
 Records must be encrypted, access-restricted and protected against unauthorised modification. Reviewers must not be able to alter completed certification records.
 
-
-
 </details>
 
 <br>
 
-### 2. Automated Identity Data Collection
+## 2. Access Review Automation
 
+### The Thinking Behind the Script
 
-### 3. Access Risk Detection
+Every check must have a reason to exist. Before writing the script, I defined the questions I wanted it to help answer.
 
-### 4. Access Review & Certification
+| Review Check | Security Question | Risk |
+|---|---|---|
+| Account status and activity | Is this account still needed? | Unnecessary accounts remain available for misuse. |
+| Security group memberships and ownership | Who has access, and who is accountable for it? | Access may remain without proper oversight. |
+| Administrative role assignments | Does this person need this level of privilege all the time? | Permanent privileges increase the impact of account compromise. |
+| Access alignment with current job responsibilities | Does this person's access reflect the work they actually do? | Inappropriate access may go unnoticed when identity information is missing or outdated. |
 
-### 5. Remediation & Verification
+### Automated Review Checks
 
-### 6. Compliance Reporting
-
-## Testing & Findings
-
-## Evidence
-
-| Screenshot | What it demonstrates |
+| Review Check | What the Script Will Flag |
 |---|---|
+| Account status and activity | Potentially stale enabled accounts using a 90-day inactivity threshold, with account age considered when no successful sign-in is recorded. |
+| Security group memberships and ownership | Security groups without assigned owners. |
+| Administrative role assignments | Permanent active administrative role assignments. |
+| Access alignment with current job responsibilities | Missing department, job title or manager information. |
+
+The script will also collect group memberships and role assignments to support manual review of existing access.
+
+It will collect data directly from Entra ID using Microsoft Graph PowerShell and export CSV reports. It will be read-only. A failed data collection check must not be treated as an absence of risk.
+
+The script flags potential risks. It does not decide whether access should be removed. That decision requires an understanding of the user's responsibilities, business needs and the consequences of removing access.
+
+### Script & Testing
+
+**Planned script:** `entra-access-review.ps1`
+
+Script development, test results and generated reports are pending.
+
+<br>
+
+## 3. Access Review Execution
+
+### Review Findings & Decisions
+
+Pending execution. Review decisions will be recorded with supporting evidence and justification.
+
+### Remediation & Verification
+
+Pending review decisions. Only approved changes will be made and their outcomes verified.
+
+### Supporting Evidence
+
+| Evidence | What it demonstrates |
+|---|---|
+| Access inventories and risk reports | Access at the time of review and potential risks |
+| Review decision record | Decisions, reasons and reviewer approval |
+| Remediation and verification records | Approved changes and their verified outcomes |
+
+These are planned evidence types, not completed deliverables. Organisational reviewer responsibilities will be simulated in this lab.
+
+<br>
 
 ## What I Learned
 
+My initial plan was to reuse the inactive account report I developed in Week 4. However, that script was designed for on-premises Active Directory, while this review takes place in Microsoft Entra ID.
+
+I could manually export the identity data from Entra ID and analyse it using PowerShell. For a small lab like mine, that would be perfectly reasonable. But what if I were reviewing access for thousands of employees every month?
+
+I decided to adapt my existing reporting logic using Microsoft Graph PowerShell so the data can be collected directly from Entra ID.
+
+This helped me understand the importance of choosing tools based on the environment, the size of the organisation and how often a task needs to be performed.
+
 ## What I'd Improve
+
+To be completed after testing and review execution.
 
 ---
 
