@@ -34,6 +34,8 @@ The joiner, mover and leaver scripts make changes to Active Directory, so I buil
 - **Handle failures safely.** Incomplete operations are flagged for manual review, and previous access is not automatically restored.
 - **Keep a record.** Live runs record their outcomes in a CSV audit log. The mover and leaver scripts also record the original account state before making changes.
 
+<br>
+
 The joiner and mover only grant access through this approved mapping of department and job title to security group:
 
 | Department | Job Title | Security Group |
@@ -59,6 +61,8 @@ The script reads new starters from a simulated HR CSV, creates each account in t
 
 <details>
 <summary><b>Test Results (Click to view)</b></summary>
+
+<br>
 
 | Test | Result |
 |--|--|
@@ -98,6 +102,8 @@ When someone changes role, their identity stays the same but their access must c
 <details>
 <summary><b>Test Results (Click to view)</b></summary>
 
+<br>
+
 | Test | Result |
 |--|--|
 | [Dry-run preview](screenshots/14-mover-whatif-preview.png) | No AD changes made |
@@ -133,6 +139,8 @@ The script disables the account first, then removes its direct group memberships
 <details>
 <summary><b>Test Results (Click to view)</b></summary>
 
+<br>
+
 | Test | Result |
 |--|--|
 | [Dry-run preview](screenshots/09-leaver-whatif-preview.png) | No AD changes made |
@@ -160,6 +168,8 @@ My lab was too new for any account to reach 90 days, so I also ran a test mode w
 
 <details>
 <summary><b>Test results</b></summary>
+
+<br>
 
 | Test | Result |
 |--|--|
