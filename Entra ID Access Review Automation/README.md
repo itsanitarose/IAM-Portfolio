@@ -2,13 +2,31 @@
 
 **Lab Environment:** `Microsoft Entra ID (P2)` · `PowerShell` · `Microsoft Graph`
 
-I built a read-only PowerShell script to collect evidence for recurring access reviews in Microsoft Entra ID. It checks account activity, group ownership, administrative roles and the job details reviewers need to assess access.
+I designed a recurring access review for Microsoft Entra ID and tested it against seven enabled lab accounts. I used PowerShell to gather evidence, then assessed which permissions I could justify.
 
-[PowerShell script](./Entra-Access-Review.ps1) · [CSV reports](./Reports/) · [How the automation works](#how-the-automation-works)
+[My review decisions](#my-review-decisions) · [PowerShell script](./Entra-Access-Review.ps1) · [CSV reports](./Reports/) · [How the automation works](#how-the-automation-works)
 
-## Results at a Glance
+## My Review Decisions
 
-On 12 December 2026, I ran the script against seven enabled lab accounts. It found **two permanent Global Administrator assignments** and **two groups without owners**. No account met the 90-day inactivity threshold.
+**12 December 2026 · Simulated lab review · Anita Rose**
+
+### Worked example | Revoke a permanent role
+
+The [role report](./Reports/administrative-roles.csv) showed two permanent Global Administrator assignments. One belonged to my personal account, Anita Rose. The other belonged to the dedicated IAM Admin account.
+
+**My decision is to revoke Global Administrator from my personal account.** I found no documented reason to keep that level of access on the account I use for everyday work. The account itself stays enabled.
+
+I cannot approve my own privileged access. Before removing the role, I would obtain independent approval and test alternative administrative access. I would then rerun the report, check that the assignment had disappeared and retain both exports with the approval and change record.
+
+### Other decisions from the same review
+
+| Access reviewed | My decision | Reason and follow-up |
+|---|---|---|
+| [IAM Admin](./Reports/administrative-roles.csv) | Escalate | A dedicated admin account still needs a reason for permanent Global Administrator access. I would document the tasks and seek an independent assessment of whether a narrower or time-limited role would cover them. |
+| [HR-Admins and Finance-Readers](./Reports/group-access.csv) | Escalate all five memberships | Neither group had an owner. All seven accounts lacked [job and manager details](./Reports/access-alignment.csv). I would obtain named owners and confirm each member’s duties before certifying access. |
+| [Five new accounts](./Reports/account-activity.csv) | Keep enabled for this inactivity check | All five were under 90 days old. A blank sign-in date alone did not justify disabling them. I would confirm expected start dates and check activity again at the threshold. This decision does not certify their group memberships. |
+
+**Status** · These are lab decisions. No approvals, access changes or remediation checks took place in Entra ID.
 
 ## Review Process
 
@@ -18,7 +36,7 @@ On 12 December 2026, I ran the script against seven enabled lab accounts. It fou
 
 ## 1. Access Review Process Design
 
-Designed a risk-based user access review process covering review frequency, accountability, certification decisions and remediation requirements.
+I split the review into five stages. I define the scope, extract the data, review access, carry out approved remediation and retain evidence. The diagram shows where automation fits into that process.
 
 <details>
 <summary><b>View the proposed review process</b></summary>
@@ -122,22 +140,7 @@ I tested each check separately before running the [full script](./Entra-Access-R
 | [![Administrative roles](./Screenshots/04-administrative-role-review.webp)](./Screenshots/04-administrative-role-review.webp) | **Administrative roles**<br><br>The script distinguishes eligible roles from active assignments with or without an expiry date. Both Global Administrator assignments were active with no expiry date. This check only covers assignments matched to users. |
 | [![Job details](./Screenshots/05-access-alignment-review.webp)](./Screenshots/05-access-alignment-review.webp) | **Job details**<br><br>All seven accounts lacked a department, job title and manager. The script checks whether that information is available. A reviewer still has to compare access with actual duties. |
 | [![Full script run](./Screenshots/06-complete-access-review-report.webp)](./Screenshots/06-complete-access-review-report.webp) | **Full script run**<br><br>I ran all four checks together. The script displayed the results and saved the reports in a timestamped folder. It made no changes to Entra ID. |
-| [![CSV exports](./Screenshots/07-csv-report-generation.webp)](./Screenshots/07-csv-report-generation.webp) | **CSV exports**<br><br>I listed the files in the output folder to confirm that each check produced its own CSV. The links below open the reports from this run. |
-
-## 3. Findings and Recommendations
-
-| Evidence | My assessment | Recommended next step |
-|---|---|---|
-| [Administrative roles](./Reports/administrative-roles.csv) | Anita Rose and IAM Admin both held Global Administrator permanently. I’d review these assignments first. | Ask an independent security reviewer which tasks require each assignment and whether a narrower or time-limited role would work. Verify alternative admin access before any removal. |
-| [Group access](./Reports/group-access.csv) | Neither HR-Admins nor Finance-Readers had an assigned owner to confirm membership. | Ask HR and Finance to nominate owners, then have each owner review the named members. |
-| [Access alignment](./Reports/access-alignment.csv) | Missing job details left me unable to confirm whether access matched responsibilities. | Check employee details with HR and line managers. For dedicated admin accounts, record the accountable person and the purpose of the account. |
-| [Account activity](./Reports/account-activity.csv) | Five blank sign-in dates warranted a check on account age. None justified a stale account flag. | Confirm expected start dates and follow up if the accounts remain unused. |
-
-**Review status** · Evidence collection and analysis are complete. These recommendations still need reviewer approval. No access was certified, changed or revoked.
-
-### How I’d verify changes
-
-After approval, I’d rerun the script and compare the new reports with this run. For example, an owner count of one would show that someone had been assigned. I’d still need to confirm who that person was and record their membership decisions.
+| [![CSV exports](./Screenshots/07-csv-report-generation.webp)](./Screenshots/07-csv-report-generation.webp) | **CSV exports**<br><br>I listed the files in the output folder to confirm that each check produced its own CSV. I used those reports to make the decisions above. |
 
 ## What I Learned
 
