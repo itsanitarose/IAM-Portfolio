@@ -1,4 +1,4 @@
-# Entra ID Access Review Process & Automation
+# Entra ID Access Review Automation
 
 **Lab Environment:** `Microsoft Entra ID (P2)` · `PowerShell` · `Microsoft Graph`
 
