@@ -2,21 +2,15 @@
 
 **Lab Environment:** `Microsoft Entra ID (P2)` · `PowerShell` · `Microsoft Graph`
 
-## Security Objective
+I built a read-only PowerShell script to collect evidence for recurring access reviews in Microsoft Entra ID. It checks account activity, group ownership, administrative roles and the job details reviewers need to assess access.
 
-Building on my previous Entra ID access review, this project aims to establish a repeatable access review process supported by PowerShell and Microsoft Graph automation.
+[PowerShell script](./entra-access-review.ps1) · [CSV reports](./Reports/) · [How the automation works](#how-the-automation-works)
 
-The objectives are to:
+## Results at a Glance
 
-- Define what gets reviewed, how often and by whom.
-- Automate the collection of identity and access data.
-- Identify and flag potential access risks.
-- Assess whether existing access remains appropriate and justified.
-- Verify remediation outcomes and maintain audit evidence.
+On 12 December 2026, I ran the script against seven enabled lab accounts. It found **two permanent Global Administrator assignments** and **two groups without owners**. No account met the 90-day inactivity threshold.
 
-<br>
-
-## Architecture
+## Review Process
 
 ```mermaid
 flowchart LR
@@ -28,22 +22,12 @@ flowchart LR
 
 <br>
 
-## Results at a Glance
-
-| Activity | Outcome |
-|---|---|
-| Access review process design | Review scope, frequency, ownership, decision criteria and remediation deadlines defined |
-| Access review automation | Four review checks defined; script development and testing pending |
-| Access review execution | Pending |
-
-<br>
-
 ## 1. Access Review Process Design
 
 Designed a risk-based user access review process covering review frequency, accountability, certification decisions and remediation requirements.
 
 <details>
-<summary><b>View Process Design (Click to view)</b></summary>
+<summary><b>View the proposed review process</b></summary>
 
 #### 1. Review Scope
 
@@ -132,50 +116,34 @@ Every check must have a reason to exist. Before writing the script, I defined th
 | Administrative role assignments | Does this person need this level of privilege all the time? | Permanent privileges increase the impact of account compromise. |
 | Access alignment with current job responsibilities | Does this person's access reflect the work they actually do? | Inappropriate access may go unnoticed when identity information is missing or outdated. |
 
-### Automated Review Checks
+### How the Automation Works
 
-| Review Check | What the Script Will Flag |
+I tested each check separately before running the [full script](./entra-access-review.ps1). Select any screenshot to see it at full size.
+
+| PowerShell evidence | What I checked |
 |---|---|
-| Account status and activity | Potentially stale enabled accounts using a 90-day inactivity threshold, with account age considered when no successful sign-in is recorded. |
-| Security group memberships and ownership | Security groups without assigned owners. |
-| Administrative role assignments | Permanent active administrative role assignments. |
-| Access alignment with current job responsibilities | Missing department, job title or manager information. |
+| [![Microsoft Graph permissions](./Screenshots/01-graph-permissions.webp)](./Screenshots/01-graph-permissions.webp) | **Microsoft Graph permissions**<br><br>I checked the session permissions before running the script. The read permissions cover users, group membership, audit logs and directory roles. |
+| [![Account activity](./Screenshots/02-account-activity-review.webp)](./Screenshots/02-account-activity-review.webp) | **Account activity**<br><br>Five accounts had no recorded successful sign-in. All five were less than 90 days old, so the script labelled them as new. The other two showed recent activity. |
+| [![Group membership and ownership](./Screenshots/03-group-membership-ownership-review.webp)](./Screenshots/03-group-membership-ownership-review.webp) | **Group membership and ownership**<br><br>HR-Admins had two direct user members and Finance-Readers had three. Both groups had zero recorded owners. Who could confirm that those five people still needed access? |
+| [![Administrative roles](./Screenshots/04-administrative-role-review.webp)](./Screenshots/04-administrative-role-review.webp) | **Administrative roles**<br><br>The script distinguishes eligible roles from active assignments with or without an expiry date. Both Global Administrator assignments were active with no expiry date. This check only covers assignments matched to users. |
+| [![Job details](./Screenshots/05-access-alignment-review.webp)](./Screenshots/05-access-alignment-review.webp) | **Job details**<br><br>All seven accounts lacked a department, job title and manager. The script checks whether that information is available. A reviewer still has to compare access with actual duties. |
+| [![Full script run](./Screenshots/06-complete-access-review-report.webp)](./Screenshots/06-complete-access-review-report.webp) | **Full script run**<br><br>I ran all four checks together. The script displayed the results and saved the reports in a timestamped folder. It made no changes to Entra ID. |
+| [![CSV exports](./Screenshots/07-csv-report-generation.webp)](./Screenshots/07-csv-report-generation.webp) | **CSV exports**<br><br>I listed the files in the output folder to confirm that each check produced its own CSV. The links below open the reports from this run. |
 
-The script will also collect group memberships and role assignments to support manual review of existing access.
+## 3. Findings and Recommendations
 
-It will collect data directly from Entra ID using Microsoft Graph PowerShell and export CSV reports. It will be read-only. If the script cannot retrieve the required data, it reports an error rather than marking the check as passed.
+| Evidence | My assessment | Recommended next step |
+|---|---|---|
+| [Administrative roles](./Reports/administrative-roles.csv) | Anita Rose and IAM Admin both held Global Administrator permanently. I’d review these assignments first. | Ask an independent security reviewer which tasks require each assignment and whether a narrower or time-limited role would work. Verify alternative admin access before any removal. |
+| [Group access](./Reports/group-access.csv) | Neither HR-Admins nor Finance-Readers had an assigned owner to confirm membership. | Ask HR and Finance to nominate owners, then have each owner review the named members. |
+| [Access alignment](./Reports/access-alignment.csv) | Missing job details left me unable to confirm whether access matched responsibilities. | Check employee details with HR and line managers. For dedicated admin accounts, record the accountable person and the purpose of the account. |
+| [Account activity](./Reports/account-activity.csv) | Five blank sign-in dates warranted a check on account age. None justified a stale account flag. | Confirm expected start dates and follow up if the accounts remain unused. |
 
-The script flags potential risks. It doesn't decide whether to remove access. That requires human judgment, an understanding of the user's role, business needs and the consequences of removing access.
+**Review status** · Evidence collection and analysis are complete. These recommendations still need reviewer approval. No access was certified, changed or revoked.
 
-### Script & Testing
+### How I’d verify changes
 
-**Planned script:** `entra-access-review.ps1`
-
-Script development, test results and generated reports are pending.
-
-<br>
-
-## 3. Access Review Execution
-
-### Review Findings & Decisions
-
-Pending execution. Review decisions will be recorded with supporting evidence and justification.
-
-### Remediation & Verification
-
-Pending review decisions. Only approved changes will be made and their outcomes verified.
-
-### Supporting Evidence
-
-| Evidence | What it demonstrates |
-|---|---|
-| Access inventories and risk reports | Access at the time of review and potential risks |
-| Review decision record | Decisions, reasons and reviewer approval |
-| Remediation and verification records | Approved changes and their verified outcomes |
-
-These are planned evidence types, not completed deliverables. Organisational reviewer responsibilities will be simulated in this lab.
-
-<br>
+After approval, I’d rerun the script and compare the new reports with this run. For example, an owner count of one would show that someone had been assigned. I’d still need to confirm who that person was and record their membership decisions.
 
 ## What I Learned
 
@@ -189,7 +157,7 @@ This helped me understand the importance of choosing tools based on the environm
 
 ## What I'd Improve
 
-To be completed after testing and review execution.
+I’d add owner names and stable account IDs to the reports so reviewers can track changes even when display names change. I’d also report role assignments that don’t match a user, since the current script skips them.
 
 ---
 

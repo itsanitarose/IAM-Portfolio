@@ -26,7 +26,7 @@ During testing, the mover script removed an employee's previous group membership
 | [PowerShell Identity Lifecycle Automation](./PowerShell%20Identity%20Lifecycle%20Automation/) | Identity lifecycle automation | Developed and tested joiner, mover, leaver and inactive account reporting scripts |
 | [Entra ID Conditional Access Design](./Entra%20ID%20Conditional%20Access%20Design/) | Cloud identity and access security | Configured a Conditional Access policy in report-only mode |
 | [Entra ID Identity Access Review](./Entra%20ID%20Identity%20Access%20Review/) | Access auditing, risk assessment and least privilege | Reviewed 7 identities and 2 security groups, identified 4 security risks and recommended prioritised remediation |
-| [Entra ID Access Review Automation](./Entra%20ID%20Access%20Review%20Automation/) | Access reviews, certification and Microsoft Graph reporting | In progress |
+| [Entra ID Access Review Automation](./Entra%20ID%20Access%20Review%20Automation/) | Access reviews, certification and Microsoft Graph reporting | Automated four checks across seven accounts and flagged two ownerless groups and two permanent Global Administrator assignments |
 | **Non-Human Identity Security** | Service account and application identity inventory, privilege assessment and remediation planning | Planned |
 
 <br>
