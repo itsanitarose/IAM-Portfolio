@@ -58,7 +58,7 @@ The script reads new starters from a simulated HR CSV, creates each account in t
 ![Successful account provisioning](screenshots/02-joiner-success.png)
 
 <details>
-<summary><b>Test results</b></summary>
+<summary><b>Test Results (Click to view)</b></summary>
 
 | Test | Result |
 |--|--|
@@ -96,7 +96,7 @@ When someone changes role, their identity stays the same but their access must c
 **What went wrong:** on my first run, the script removed Finance-Readers but its check still reported the old access. An independent query showed the membership was gone. Instead of bypassing the check, I changed it to query live directory membership, including nested groups, and the next run completed correctly.
 
 <details>
-<summary><b>Test results</b></summary>
+<summary><b>Test Results (Click to view)</b></summary>
 
 | Test | Result |
 |--|--|
@@ -131,7 +131,7 @@ The script disables the account first, then removes its direct group memberships
 **The risk I designed for:** offboarding the wrong account, such as an administrator or a service account, could lock out IT or break an application. Before making any change, the script checks that the account is in an approved OU and rejects accounts with indicators such as built-in account IDs, protected account flags, service principal names or privileged group memberships, including nested memberships. I have not yet tested these checks against a protected account.
 
 <details>
-<summary><b>Test results</b></summary>
+<summary><b>Test Results (Click to view)</b></summary>
 
 | Test | Result |
 |--|--|
