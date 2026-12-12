@@ -183,7 +183,7 @@ Write-Host "`nCHECK 4: ACCESS ALIGNMENT WITH JOB RESPONSIBILITIES" -ForegroundCo
 $alignmentReport | Format-Table -AutoSize
 
 # Create a dated folder for this review's evidence
-$reportFolder = Join-Path (Split-Path -Parent $PSScriptRoot) ('Reports\' + (Get-Date -Format 'yyyyMMdd-HHmmss'))
+$reportFolder = Join-Path $PSScriptRoot ('reports\' + (Get-Date -Format 'yyyyMMdd-HHmmss'))
 New-Item -ItemType Directory -Path $reportFolder -ErrorAction Stop | Out-Null
 
 # Export CSV reports only after all four checks have completed

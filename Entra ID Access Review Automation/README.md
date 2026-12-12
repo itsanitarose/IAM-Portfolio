@@ -4,7 +4,7 @@
 
 I built a read-only PowerShell script to collect evidence for recurring access reviews in Microsoft Entra ID. It checks account activity, group ownership, administrative roles and the job details reviewers need to assess access.
 
-[PowerShell script](./Scripts/entra-access-review.ps1) · [CSV reports](./Reports/) · [How the automation works](#how-the-automation-works)
+[PowerShell script](./Entra-Access-Review.ps1) · [CSV reports](./Reports/) · [How the automation works](#how-the-automation-works)
 
 ## Results at a Glance
 
@@ -112,7 +112,7 @@ Every check must have a reason to exist. Before writing the script, I defined th
 
 ### How the Automation Works
 
-I tested each check separately before running the [full script](./Scripts/entra-access-review.ps1). Select any screenshot to see it at full size.
+I tested each check separately before running the [full script](./Entra-Access-Review.ps1). Select any screenshot to see it at full size.
 
 | PowerShell evidence | What I checked |
 |---|---|
