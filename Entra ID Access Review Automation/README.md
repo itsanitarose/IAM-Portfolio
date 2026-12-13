@@ -10,12 +10,6 @@ I built a read-only PowerShell script to collect evidence for recurring access r
 
 On 12 December 2026, I ran the script against seven enabled lab accounts. It found **two permanent Global Administrator assignments** and **two groups without owners**. No account met the 90-day inactivity threshold.
 
-## Review Process
-
-![Read-only PowerShell checks produce four CSV reports for reviewers to certify, revoke or escalate access.](./Diagrams/workflow.png)
-
-<br>
-
 ## 1. Access Review Process Design
 
 Designed a risk-based user access review process covering review frequency, accountability, certification decisions and remediation requirements.
@@ -95,9 +89,35 @@ Records must be encrypted, access-restricted and protected against unauthorised 
 
 </details>
 
-<br>
+### Review Workflow
 
-## 2. Access Review Automation
+![Read-only PowerShell checks produce four CSV reports for reviewers to certify, revoke or escalate access.](./Diagrams/workflow.png)
+
+## 2. Worked Example: Findings and Recommendations
+
+| Evidence | My assessment | Recommended next step |
+|---|---|---|
+| [Administrative roles](./Reports/administrative-roles.csv) | Anita Rose and IAM Admin both held Global Administrator permanently. I’d review these assignments first. | Ask an independent security reviewer which tasks require each assignment and whether a narrower or time-limited role would work. Verify alternative admin access before any removal. |
+| [Group access](./Reports/group-access.csv) | Neither HR-Admins nor Finance-Readers had an assigned owner to confirm membership. | Ask HR and Finance to nominate owners, then have each owner review the named members. |
+| [Access alignment](./Reports/access-alignment.csv) | Missing job details left me unable to confirm whether access matched responsibilities. | Check employee details with HR and line managers. For dedicated admin accounts, record the accountable person and the purpose of the account. |
+| [Account activity](./Reports/account-activity.csv) | Five blank sign-in dates warranted a check on account age. None justified a stale account flag. | Confirm expected start dates and follow up if the accounts remain unused. |
+
+### Proposed Keep or Remove decisions
+
+| Account | Access reviewed | Proposed decision | Why |
+| --- | --- | --- | --- |
+| Anita Rose (external account) | Permanent Global Administrator | **Remove the role assignment** after creating and testing two dedicated cloud-only emergency access accounts and verifying routine admin access. | The external account depends on an outside identity for sign-in. The new emergency accounts will provide independent recovery access. |
+| IAM Admin | Permanent Global Administrator | **Keep temporarily** while testing narrower roles for routine administration. Remove permanent Global Administrator once the required tasks and both recovery accounts have been tested. | This account is used for routine admin work. Testing the replacement roles first avoids interrupting that work. |
+
+The two planned emergency access accounts will retain permanent Global Administrator and be reserved for recovery. The inactivity check flagged no accounts.
+
+**Review status** · I ran the lab review and recorded my proposed decisions. These decisions are based on the reports from that run. The read-only script made no access changes.
+
+### How I’d verify changes
+
+After any approved changes are made, I’d rerun the script and compare the new reports with the original. I’d confirm that the old Global Administrator assignments are gone, the two emergency accounts hold the role and routine admin tasks still work. I’d retain the before-and-after reports and the test results.
+
+## 3. Access Review Automation
 
 ### The Thinking Behind the Script
 
@@ -123,30 +143,6 @@ I tested each check separately before running the [full script](./Entra-Access-R
 | [![Job details](./Screenshots/05-access-alignment-review.webp)](./Screenshots/05-access-alignment-review.webp) | **Job details**<br><br>All seven accounts lacked a department, job title and manager. The script checks whether that information is available. A reviewer still has to compare access with actual duties. |
 | [![Full script run](./Screenshots/06-complete-access-review-report.webp)](./Screenshots/06-complete-access-review-report.webp) | **Full script run**<br><br>I ran all four checks together. The script displayed the results and saved the reports in a timestamped folder. It made no changes to Entra ID. |
 | [![CSV exports](./Screenshots/07-csv-report-generation.webp)](./Screenshots/07-csv-report-generation.webp) | **CSV exports**<br><br>I listed the files in the output folder to confirm that each check produced its own CSV. The links below open the reports from this run. |
-
-## 3. Findings and Recommendations
-
-| Evidence | My assessment | Recommended next step |
-|---|---|---|
-| [Administrative roles](./Reports/administrative-roles.csv) | Anita Rose and IAM Admin both held Global Administrator permanently. I’d review these assignments first. | Ask an independent security reviewer which tasks require each assignment and whether a narrower or time-limited role would work. Verify alternative admin access before any removal. |
-| [Group access](./Reports/group-access.csv) | Neither HR-Admins nor Finance-Readers had an assigned owner to confirm membership. | Ask HR and Finance to nominate owners, then have each owner review the named members. |
-| [Access alignment](./Reports/access-alignment.csv) | Missing job details left me unable to confirm whether access matched responsibilities. | Check employee details with HR and line managers. For dedicated admin accounts, record the accountable person and the purpose of the account. |
-| [Account activity](./Reports/account-activity.csv) | Five blank sign-in dates warranted a check on account age. None justified a stale account flag. | Confirm expected start dates and follow up if the accounts remain unused. |
-
-### Proposed Keep or Remove decisions
-
-| Account | Access reviewed | Proposed decision | Why |
-| --- | --- | --- | --- |
-| Anita Rose (external account) | Permanent Global Administrator | **Remove the role assignment** after creating and testing two dedicated cloud-only emergency access accounts and verifying routine admin access. | The external account depends on an outside identity for sign-in. The new emergency accounts will provide independent recovery access. |
-| IAM Admin | Permanent Global Administrator | **Keep temporarily** while testing narrower roles for routine administration. Remove permanent Global Administrator once the required tasks and both recovery accounts have been tested. | This account is used for routine admin work. Testing the replacement roles first avoids interrupting that work. |
-
-The two planned emergency access accounts will retain permanent Global Administrator and be reserved for recovery. The inactivity check flagged no accounts.
-
-**Review status** · I ran the lab review and recorded my proposed decisions. These decisions are based on the reports from that run. The read-only script made no access changes.
-
-### How I’d verify changes
-
-After any approved changes are made, I’d rerun the script and compare the new reports with the original. I’d confirm that the old Global Administrator assignments are gone, the two emergency accounts hold the role and routine admin tasks still work. I’d retain the before-and-after reports and the test results.
 
 ## What I Learned
 
