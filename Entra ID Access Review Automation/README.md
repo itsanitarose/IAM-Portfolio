@@ -133,11 +133,20 @@ I tested each check separately before running the [full script](./Entra-Access-R
 | [Access alignment](./Reports/access-alignment.csv) | Missing job details left me unable to confirm whether access matched responsibilities. | Check employee details with HR and line managers. For dedicated admin accounts, record the accountable person and the purpose of the account. |
 | [Account activity](./Reports/account-activity.csv) | Five blank sign-in dates warranted a check on account age. None justified a stale account flag. | Confirm expected start dates and follow up if the accounts remain unused. |
 
-**Review status** · Evidence collection and analysis are complete. These recommendations still need reviewer approval. No access was certified, changed or revoked.
+### Proposed Keep or Remove decisions
+
+| Account | Access reviewed | Proposed decision | Why |
+| --- | --- | --- | --- |
+| Anita Rose (external account) | Permanent Global Administrator | **Remove the role assignment** after creating and testing two dedicated cloud-only emergency access accounts and verifying routine admin access. | The external account depends on an outside identity for sign-in. The new emergency accounts will provide independent recovery access. |
+| IAM Admin | Permanent Global Administrator | **Keep temporarily** while testing narrower roles for routine administration. Remove permanent Global Administrator once the required tasks and both recovery accounts have been tested. | This account is used for routine admin work. Testing the replacement roles first avoids interrupting that work. |
+
+The two planned emergency access accounts will retain permanent Global Administrator and be reserved for recovery. The inactivity check flagged no accounts.
+
+**Review status** · I ran the lab review and recorded my proposed decisions. These decisions are based on the reports from that run. The read-only script made no access changes.
 
 ### How I’d verify changes
 
-After approval, I’d rerun the script and compare the new reports with this run. For example, an owner count of one would show that someone had been assigned. I’d still need to confirm who that person was and record their membership decisions.
+After any approved changes are made, I’d rerun the script and compare the new reports with the original. I’d confirm that the old Global Administrator assignments are gone, the two emergency accounts hold the role and routine admin tasks still work. I’d retain the before-and-after reports and the test results.
 
 ## What I Learned
 
