@@ -97,7 +97,7 @@ Records must be encrypted, access-restricted and protected against unauthorised 
 
 | Evidence | My assessment | Recommended next step |
 |---|---|---|
-| [Administrative roles](./Reports/administrative-roles.csv) | Anita Rose and IAM Admin both held Global Administrator permanently. I’d review these assignments first. | Ask an independent security reviewer which tasks require each assignment and whether a narrower or time-limited role would work. Verify alternative admin access before any removal. |
+| [Administrative roles](./Reports/administrative-roles.csv) | Anita Rose and IAM Admin both held Global Administrator permanently. I’d review these assignments first. | Review the tasks performed through each admin account. Test whether narrower or time-limited roles cover routine work, and verify emergency access before removing permanent Global Administrator assignments. |
 | [Group access](./Reports/group-access.csv) | Neither HR-Admins nor Finance-Readers had an assigned owner to confirm membership. | Ask HR and Finance to nominate owners, then have each owner review the named members. |
 | [Access alignment](./Reports/access-alignment.csv) | Missing job details left me unable to confirm whether access matched responsibilities. | Check employee details with HR and line managers. For dedicated admin accounts, record the accountable person and the purpose of the account. |
 | [Account activity](./Reports/account-activity.csv) | Five blank sign-in dates warranted a check on account age. None justified a stale account flag. | Confirm expected start dates and follow up if the accounts remain unused. |
