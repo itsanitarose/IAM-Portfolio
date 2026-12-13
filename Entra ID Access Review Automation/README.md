@@ -73,7 +73,7 @@ High-risk access with unclear justification must be prioritised for investigatio
 
 | Scenario | Deadline | Required Action |
 |---|---|---|
-| Confirmed terminated employee | Immediately, within 1 hour | Disable account, revoke sessions and investigate post-termination activity. |
+| Confirmed terminated employee | At the effective termination time. Immediately if discovered afterwards. | Disable account, revoke sessions and investigate post-termination activity. |
 | Unnecessary privileged access | Within 24 hours | Validate dependencies and alternative administrative access before revoking privileges. |
 | Excessive standard user access | Within 5 working days | Remove unjustified permissions and verify the resulting access. |
 | Expired temporary access | At expiry | Automatically revoke additional permissions and verify removal within 1 hour. |
