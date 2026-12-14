@@ -32,8 +32,6 @@ On 12 December 2026, I ran the script against seven enabled lab accounts. It fou
 
 ![Access review process from scope and extraction to keep or remove decisions, remediation, verification and retained evidence.](./Diagrams/review-process.svg)
 
-[Editable draw.io diagram](./Diagrams/review-process.drawio)
-
 ## 2. Worked Example: Findings and Recommendations
 
 | Evidence | My assessment | Recommended next step |
