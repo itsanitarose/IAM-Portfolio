@@ -92,7 +92,7 @@ Records must be encrypted, access-restricted and protected against unauthorised 
 
 ![Access review process from scope and extraction to keep or remove decisions, remediation, verification and retained evidence.](./Diagrams/review-process.svg)
 
-## 2. Worked Example: Findings and Recommendations
+## 2. Lab Review: Findings and Decisions
 
 | Evidence | My assessment | Recommended next step |
 |---|---|---|
