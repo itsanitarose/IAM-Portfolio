@@ -1,4 +1,4 @@
-# Entra ID | Identity & Access Review
+# Entra ID Access Assessment
 
 ## Overview
 
