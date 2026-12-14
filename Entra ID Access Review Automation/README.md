@@ -10,7 +10,7 @@ I designed the review process, automated evidence collection with PowerShell and
 
 ## Results at a Glance
 
-On 12 December 2026, I ran the script against seven enabled lab accounts. It found **two permanent Global Administrator assignments** and **two groups without owners**. No account met the 90-day inactivity threshold.
+On 12 December 2026, I ran the script against seven enabled lab accounts. It found **two permanent Global Administrator assignments (High)**, **two groups without owners (Medium)** and **missing job details for all seven accounts (Medium)**. No account met the 90-day inactivity threshold. Remediation remains pending.
 
 ## 1. Access Review Process Design
 
@@ -98,13 +98,13 @@ Records must be encrypted, access-restricted and protected against unauthorised 
 
 ### Findings and Recommendations
 
-| Finding | Severity | Why | Recommendation | Status |
-|---|---|---|---|---|
-| F01 · [Two permanent Global Administrator assignments](./Reports/administrative-roles.csv) | **High** | Standing tenant-wide privileges increase the impact of account compromise. | Create and test two cloud-only emergency access accounts. Validate PIM-eligible User Administrator and Groups Administrator roles for IAM Admin before removing permanent Global Administrator from Anita Rose (external) and IAM Admin. See the [proposed F01 remediation](#proposed-f01-remediation). | Open |
-| F02 · [Two groups without owners](./Reports/group-access.csv) | **Medium** | No assigned group owner is accountable for validating continued access. | Assign accountable owners to HR-Admins and Finance-Readers. | Open |
-| F03 · [Missing job details for all seven accounts](./Reports/access-alignment.csv) | **Medium** | Missing department, job title and manager details make access alignment harder to verify. | Document job role, duties and accountable owners; validate access against them. | Open |
+| Finding | Severity | Why | Recommendation | Proposed owner | Status |
+|---|---|---|---|---|---|
+| F01 · [Two permanent Global Administrator assignments](./Reports/administrative-roles.csv) | **High** | Standing tenant-wide privileges increase the impact of account compromise. | Create and test two cloud-only emergency access accounts. Validate PIM-eligible User Administrator and Groups Administrator roles for IAM Admin before removing permanent Global Administrator from Anita Rose (external) and IAM Admin. See the [proposed F01 remediation](#proposed-f01-remediation). | CISO / Security Owner | Open |
+| F02 · [Two groups without owners](./Reports/group-access.csv) | **Medium** | No assigned group owner is accountable for validating continued access. | Assign accountable owners to HR-Admins and Finance-Readers. | Resource Owner (to be identified) | Open |
+| F03 · [Missing job details for all seven accounts](./Reports/access-alignment.csv) | **Medium** | Missing department, job title and manager details make access alignment harder to verify. | Document job role, duties and accountable owners; validate access against them. | HR / Line Manager | Open |
 
-Severity reflects my assessment of the potential security impact in this lab. Open findings have not yet been remediated.
+Severity reflects my assessment of the potential security impact in this lab. Open findings have not yet been remediated. Owners in the table are proposed workplace responsibilities; in this solo lab, Anita Rose (lab owner) is accountable for coordinating all three findings.
 
 **Account activity:** [Report](./Reports/account-activity.csv). Five accounts had blank sign-in dates, but none met the 90-day inactivity threshold. Retain them based on the simulated job roles and access needs documented below.
 
