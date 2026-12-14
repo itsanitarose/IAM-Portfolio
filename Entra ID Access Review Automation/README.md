@@ -34,72 +34,6 @@ On 12 December 2026, I ran the script against seven enabled lab accounts. It fou
 
 [Editable draw.io diagram](./Diagrams/review-process.drawio)
 
-## 2. Review Frequency
-
-| Review Type | Frequency |
-|---|---|
-| Standard user access | Quarterly |
-| Privileged access review | Monthly |
-| Privileged access recertification | Quarterly |
-| Event-driven review | Role changes, access expiry or changes in risk |
-
-Review frequency is based on access sensitivity and potential business impact. In a production environment, the schedule would also consider regulatory requirements, data sensitivity and operational needs.
-
-#### 3. Review Ownership
-
-| Role | Responsibility |
-|---|---|
-| Line Manager | Confirm access aligns with current job responsibilities. |
-| Resource Owner | Validate business justification for access to their resources. |
-| CISO or Delegated Security Owner | Certify privileged access. |
-| IAM Analyst | Coordinate reviews, implement approved changes and verify outcomes. |
-
-Access retained outside an employee's current role requires approval from both the line manager and resource owner.
-
-Self-certification is prohibited. Privileged access must be reviewed by an independent, authorised reviewer.
-
-#### 4. Access Decision Criteria
-
-| Decision | Criteria |
-|---|---|
-| Certify | Access aligns with current responsibilities and has a confirmed business justification. |
-| Revoke | Access is no longer required, authorised or appropriate. |
-| Escalate | Business justification is unclear, ownership is unconfirmed or removal could disrupt critical operations. |
-
-Temporary access requires documented approval and an expiry date.
-
-High-risk access with unclear justification must be prioritised for investigation before a final decision is made.
-
-#### 5. Remediation Deadlines
-
-| Scenario | Deadline | Required Action |
-|---|---|---|
-| Confirmed terminated employee | At the effective termination time. Immediately if discovered afterwards. | Disable account, revoke sessions and investigate post-termination activity. |
-| Unnecessary privileged access | Within 24 hours | Validate dependencies and alternative administrative access before revoking privileges. |
-| Excessive standard user access | Within 5 working days | Remove unjustified permissions and verify the resulting access. |
-| Expired temporary access | At expiry | Automatically revoke additional permissions and verify removal within 1 hour. |
-
-Remediation deadlines are risk-based. Suspected account compromise requires immediate escalation and containment, regardless of the standard deadline.
-
-#### 6. Evidence Retention
-
-| Evidence | Purpose |
-|---|---|
-| Access inventory | Establish access before the review. |
-| Review decisions | Record decisions, justification and reviewer approval. |
-| Remediation records | Document changes, timestamps and responsible individuals. |
-| Verification results | Confirm that approved access changes were completed. |
-
-Evidence is retained for three years, subject to applicable legal and contractual requirements.
-
-Records must be encrypted, access-restricted and protected against unauthorised modification. Reviewers must not be able to alter completed certification records.
-
-</details>
-
-### Review Workflow
-
-![Read-only PowerShell checks produce four CSV reports for reviewers to certify, revoke or escalate access.](./Diagrams/workflow.png)
-
 ## 2. Worked Example: Findings and Recommendations
 
 | Evidence | My assessment | Recommended next step |
@@ -121,104 +55,12 @@ Records must be encrypted, access-restricted and protected against unauthorised 
 | Emma Clarke | Account and HR-Admins membership | **Keep** | Intended HR test account. Membership is deliberate and still needed; record its purpose and confirm permissions actually granted by the group. |
 | Olivia Brown | Account and HR-Admins membership | **Keep** | Intended HR test account retained for continued testing and expansion; record its purpose and confirm the group's actual permissions. |
 | Anita Rose (external account) | Permanent Global Administrator assignment | **Remove role; retain account** | Routine administration is moving to the dedicated IAM Admin account. Removal is pending replacement-access and recovery checks. |
-| IAM Admin | Account and permanent Global Administrator assignment | **Keep account; remove permanent Global Administrator after testing** | Routine admin work remains necessary. Narrower PIM roles are being configured; retain current privileges temporarily until replacement access is validated. |
+| IAM Admin | Account and permanent Global Administrator assignment | **Keep account; remove permanent Global Administrator after testing** | Routine admin work remains necessary. Retain current privileges temporarily until narrower, time-limited access is tested. |
 
 All seven accounts flagged for missing job details now have a recorded decision. The five new test accounts were under 90 days old at the evidence date; blank sign-in dates alone did not justify removal. Keeping their memberships does not resolve the missing group-owner and account-purpose documentation findings. A group name alone does not prove privileged access.
 
-**Review status:** Decisions recorded for all seven accounts. The script made no access changes. Remediation remains in progress.
+**Review status:** Review complete. Recommended access changes remain pending. The read-only script made no access changes.
 
-### Remediation progress, 14 December 2026
-
-- Created Emergency Access 01 and 02 with permanent active Global Administrator. Registered Authenticator and tested access to the Entra portal and Users list for both.
-- Both emergency accounts depend on the same phone. Independent recovery authentication and monitoring remain outstanding; the recovery design is not complete.
-- Assigned User Administrator and Conditional Access Administrator as PIM-eligible roles to IAM Admin. Configured four-hour activation limits, MFA and justification, and tested activation.
-- Permanent Global Administrator remains assigned to IAM Admin and Anita Rose. Reduced-permission task testing, remaining role configuration and removals are pending. Role changes are paused.
-- Security defaults remain enabled. The Finance-Readers Conditional Access policy remains report-only.
-
-The two emergency accounts were created after the seven-account baseline and will be included in the next review run.
-
-### How I will verify changes
-
-After each change, rerun the script and compare with the original reports. Test routine tasks in a fresh session after removing IAM Admin's permanent Global Administrator assignment, because the current broad role masks any missing permissions. Verify the external account's role removal separately and retain the before-and-after reports, activation records and test results.
-
-## 3. Review Ownership
-
-| Role | Responsibility |
-|---|---|
-| Line Manager | Confirm access aligns with current job responsibilities. |
-| Resource Owner | Validate business justification for access to their resources. |
-| CISO or Delegated Security Owner | Certify privileged access. |
-| IAM Analyst | Coordinate reviews, implement approved changes and verify outcomes. |
-
-Access retained outside an employee's current role requires approval from both the line manager and resource owner.
-
-Self-certification is prohibited. Privileged access must be reviewed by an independent, authorised reviewer.
-
-#### 4. Access Decision Criteria
-
-| Decision | Criteria |
-|---|---|
-| Certify | Access aligns with current responsibilities and has a confirmed business justification. |
-| Revoke | Access is no longer required, authorised or appropriate. |
-| Escalate | Business justification is unclear, ownership is unconfirmed or removal could disrupt critical operations. |
-
-Temporary access requires documented approval and an expiry date.
-
-High-risk access with unclear justification must be prioritised for investigation before a final decision is made.
-
-#### 5. Remediation Deadlines
-
-| Scenario | Deadline | Required Action |
-|---|---|---|
-| Confirmed terminated employee | At the effective termination time. Immediately if discovered afterwards. | Disable account, revoke sessions and investigate post-termination activity. |
-| Unnecessary privileged access | Within 24 hours | Validate dependencies and alternative administrative access before revoking privileges. |
-| Excessive standard user access | Within 5 working days | Remove unjustified permissions and verify the resulting access. |
-| Expired temporary access | At expiry | Automatically revoke additional permissions and verify removal within 1 hour. |
-
-Remediation deadlines are risk-based. Suspected account compromise requires immediate escalation and containment, regardless of the standard deadline.
-
-#### 6. Evidence Retention
-
-| Evidence | Purpose |
-|---|---|
-| Access inventory | Establish access before the review. |
-| Review decisions | Record decisions, justification and reviewer approval. |
-| Remediation records | Document changes, timestamps and responsible individuals. |
-| Verification results | Confirm that approved access changes were completed. |
-
-Evidence is retained for three years, subject to applicable legal and contractual requirements.
-
-Records must be encrypted, access-restricted and protected against unauthorised modification. Reviewers must not be able to alter completed certification records.
-
-</details>
-
-### Review Workflow
-
-![Read-only PowerShell checks produce four CSV reports for reviewers to certify, revoke or escalate access.](./Diagrams/workflow.png)
-
-## 2. Worked Example: Findings and Recommendations
-
-| Evidence | My assessment | Recommended next step |
-|---|---|---|
-| [Administrative roles](./Reports/administrative-roles.csv) | Anita Rose and IAM Admin both held Global Administrator permanently. I’d review these assignments first. | Review the tasks performed through each admin account. Test whether narrower or time-limited roles cover routine work, and verify emergency access before removing permanent Global Administrator assignments. |
-| [Group access](./Reports/group-access.csv) | Neither HR-Admins nor Finance-Readers had an assigned owner to confirm membership. | Record accountable group owners. I confirmed the current memberships support the intended lab scenarios; directory owner assignments remain outstanding. |
-| [Access alignment](./Reports/access-alignment.csv) | Missing job details left me unable to confirm whether access matched responsibilities. | Record each test account's intended purpose and group. For admin accounts, record the accountable person and administrative duties. Workplace reviews would validate these with managers and resource owners. |
-| [Account activity](./Reports/account-activity.csv) | Five blank sign-in dates warranted a check on account age. None justified a stale account flag. | Retain the accounts for confirmed lab scenarios and review continued need as the lab expands. |
-
-### Proposed Keep or Remove decisions
-
-| Account | Access reviewed | Proposed decision | Why |
-| --- | --- | --- | --- |
-| Anita Rose (external account) | Permanent Global Administrator | **Remove the role assignment** after creating and testing two dedicated cloud-only emergency access accounts and verifying routine admin access. | The external account depends on an outside identity for sign-in. The new emergency accounts will provide independent recovery access. |
-| IAM Admin | Permanent Global Administrator | **Keep temporarily** while testing narrower roles for routine administration. Remove permanent Global Administrator once the required tasks and both recovery accounts have been tested. | This account is used for routine admin work. Testing the replacement roles first avoids interrupting that work. |
-
-The two planned emergency access accounts will retain permanent Global Administrator and be reserved for recovery. The inactivity check flagged no accounts.
-
-**Review status** · I ran the lab review and recorded my proposed decisions. These decisions are based on the reports from that run. The read-only script made no access changes.
-
-### How I’d verify changes
-
-After any approved changes are made, I’d rerun the script and compare the new reports with the original. I’d confirm that the old Global Administrator assignments are gone, the two emergency accounts hold the role and routine admin tasks still work. I’d retain the before-and-after reports and the test results.
 
 ## 3. Access Review Automation
 
