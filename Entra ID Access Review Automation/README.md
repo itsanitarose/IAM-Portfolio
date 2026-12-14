@@ -19,7 +19,7 @@ On 12 December 2026, I ran the script against seven enabled lab accounts. It fou
 
 #### Review Scope
 
-The review focuses on user access within the existing Microsoft Entra ID environment, informed by the [Week 6 access review findings](../Entra%20ID%20Identity%20Access%20Review/README.md).
+The review focuses on user access within the existing Microsoft Entra ID environment, informed by the [Week 6 Entra ID Access Assessment](../Entra%20ID%20Identity%20Access%20Review/README.md).
 
 - User account status and activity.
 - Security group memberships.
