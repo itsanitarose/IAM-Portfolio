@@ -42,12 +42,12 @@ This matrix maps the capabilities demonstrated across my hands-on labs and scena
 | RBAC | [Lab role mappings](./PowerShell%20Identity%20Lifecycle%20Automation/#role-based-access) · [RBAC design case study](https://github.com/itsanitarose/Permission-Sprawl-RBAC/blob/main/Document/02.%20RBAC%20Design.md) |
 | Least privilege | [Role-based permission design case study](https://github.com/itsanitarose/Permission-Sprawl-RBAC/blob/main/Document/02.%20RBAC%20Design.md) |
 | Separation of duties (SoD) | [Conflicting permissions and recommended controls case study](https://github.com/itsanitarose/RBAC-Role-Redesign/blob/main/Document/04.%20Segregation%20of%20Duties.md) |
-| Access reviews | [7 identities and 2 security groups reviewed](./Entra%20ID%20Identity%20Access%20Review/) |
-| Access auditing | [Directory exports](./Entra%20ID%20Identity%20Access%20Review/Exports/) · [User access review case study](https://github.com/itsanitarose/Access-Review/blob/main/Documents/02.%20Findings%20%26%20Recommendations.md) |
-| Privileged access assessment | [Global Administrator role assignments](./Entra%20ID%20Identity%20Access%20Review/screenshoots/03-global-administrator-assignments.png) |
-| Risk assessment | [4 security findings](./Entra%20ID%20Identity%20Access%20Review/#findings-summary) |
+| Access reviews | [7 identities and 2 security groups reviewed](./Entra%20ID%20Access%20Assessment/) |
+| Access auditing | [Directory exports](./Entra%20ID%20Access%20Assessment/Exports/) · [User access review case study](https://github.com/itsanitarose/Access-Review/blob/main/Documents/02.%20Findings%20%26%20Recommendations.md) |
+| Privileged access assessment | [Global Administrator role assignments](./Entra%20ID%20Access%20Assessment/screenshoots/03-global-administrator-assignments.png) |
+| Risk assessment | [4 security findings](./Entra%20ID%20Access%20Assessment/#findings-summary) |
 | Access certification | [In progress](./Access%20Governance%20and%20Automation/) |
-| Remediation planning | [Prioritised recommendations](./Entra%20ID%20Identity%20Access%20Review/#recommendations) |
+| Remediation planning | [Prioritised recommendations](./Entra%20ID%20Access%20Assessment/#recommendations) |
 
 ## IAM Automation
 
@@ -73,7 +73,7 @@ This matrix maps the capabilities demonstrated across my hands-on labs and scena
 | Sign-in investigation | [Sign-in event triage case study](https://github.com/itsanitarose/Sign-in-Triage-Policy-Design/blob/main/Documents/02.%20Event%20Triage.md) |
 | Consent phishing response | [DocuSharePro response plan case study](https://github.com/itsanitarose/Third-Party-App-Review/blob/main/Documents/04.%20DocuSharePro%20Response.md) |
 | Technical documentation | [Identity lifecycle architecture](./PowerShell%20Identity%20Lifecycle%20Automation/Diagrams/identity-lifecycle-workflow.png) |
-| Audit evidence | [Access review exports](./Entra%20ID%20Identity%20Access%20Review/Exports/) · [Automation audit logs](./PowerShell%20Identity%20Lifecycle%20Automation/screenshots/18-mover-audit-log-verification.png) |
+| Audit evidence | [Access review exports](./Entra%20ID%20Access%20Assessment/Exports/) · [Automation audit logs](./PowerShell%20Identity%20Lifecycle%20Automation/screenshots/18-mover-audit-log-verification.png) |
 
 ## Non-Human Identity Security
 

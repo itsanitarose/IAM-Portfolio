@@ -25,7 +25,7 @@ During the review, I identified two permanent Global Administrator assignments. 
 | [Active Directory Lab](./Active%20Directory%20Lab/) | Directory administration and Group Policy | Built a domain with 10 users, 4 OUs, 4 security groups and baseline security policies |
 | [PowerShell Identity Lifecycle Automation](./PowerShell%20Identity%20Lifecycle%20Automation/) | Identity lifecycle automation | Developed and tested joiner, mover, leaver and inactive account reporting scripts |
 | [Entra ID Conditional Access Design](./Entra%20ID%20Conditional%20Access%20Design/) | Cloud identity and access security | Configured a Conditional Access policy in report-only mode |
-| [Entra ID Access Assessment](./Entra%20ID%20Identity%20Access%20Review/) | Manual access assessment, risk assessment and least privilege | Reviewed 7 identities and 2 security groups, identified 4 security risks and recommended prioritised remediation |
+| [Entra ID Access Assessment](./Entra%20ID%20Access%20Assessment/) | Manual access assessment, risk assessment and least privilege | Reviewed 7 identities and 2 security groups, identified 4 security risks and recommended prioritised remediation |
 | [Entra ID Access Review Automation](./Entra%20ID%20Access%20Review%20Automation/) | Access review process design, risk assessment and Microsoft Graph automation | Designed a recurring review process, automated four checks, documented seven access decisions and recommended remediation |
 
 **Coming next:** Non-Human Identity Security (planned).
