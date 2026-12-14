@@ -17,9 +17,9 @@ On 12 December 2026, I ran the script against seven enabled lab accounts. It fou
 <details>
 <summary><b>Click to view the proposed review process</b></summary>
 
-#### 1. Review Scope
+#### Review Scope
 
-The review focuses on user access within the existing Microsoft Entra ID environment.
+The review focuses on user access within the existing Microsoft Entra ID environment, informed by the [Week 6 access review findings](../Entra%20ID%20Identity%20Access%20Review/README.md).
 
 - User account status and activity.
 - Security group memberships.
@@ -27,9 +27,9 @@ The review focuses on user access within the existing Microsoft Entra ID environ
 - Access alignment with current job responsibilities.
 - Continued business justification for existing permissions.
 
-Run the read-only Graph PowerShell script and retain its four dated CSV reports as the review baseline. Check account creation dates before treating blank sign-ins as stale. Service principals and managed identities are outside the script's current coverage.
+Run the read-only Graph PowerShell script and retain its four dated CSV reports as the review baseline. Check account creation dates before treating blank sign-ins as stale. Service accounts, service principals and managed identities are outside this review's scope. In production, service accounts must have named accountable owners and a documented access need.
 
-#### 2. Review Frequency
+#### Review Frequency
 
 | Review Type | Frequency |
 |---|---|
@@ -39,7 +39,7 @@ Run the read-only Graph PowerShell script and retain its four dated CSV reports 
 
 Review frequency is based on access sensitivity and potential business impact. In a production environment, the schedule would also consider regulatory requirements, data sensitivity and operational needs.
 
-#### 3. Review Ownership
+#### Review Ownership
 
 | Role | Responsibility |
 |---|---|
@@ -50,9 +50,9 @@ Review frequency is based on access sensitivity and potential business impact. I
 
 In a workplace, access retained outside an employee's current role requires approval from both the line manager and resource owner. Privileged access must be reviewed by an independent, authorised reviewer.
 
-In this solo lab, I perform the reviewer and administrator roles and record my own decisions based on the intended account use.
+In this solo lab, I perform the reviewer and administrator roles and record my own decisions based on simulated job roles and access needs.
 
-#### 4. Access Decision Criteria
+#### Access Decision Criteria
 
 | Decision | Criteria |
 |---|---|
@@ -64,7 +64,7 @@ Record the specific access, decision, reason and reviewer for every flagged acco
 
 Temporary access requires documented approval and an expiry date. High-risk access with unclear justification must be prioritised for investigation before a final decision is made.
 
-#### 5. Remediation Deadlines
+#### Remediation Deadlines
 
 | Scenario | Deadline | Required Action |
 |---|---|---|
@@ -75,7 +75,7 @@ Temporary access requires documented approval and an expiry date. High-risk acce
 
 These are proposed process targets. Record delays and interim safeguards. Suspected account compromise requires immediate escalation and containment, regardless of the standard deadline.
 
-#### 6. Evidence Retention
+#### Evidence Retention
 
 | Evidence | Purpose |
 |---|---|
@@ -124,7 +124,7 @@ Severity reflects my assessment of the potential security impact in this lab. Op
 | Anita Rose (external account) | Permanent Global Administrator assignment | **Remove role; retain account** | Routine administration is moving to the dedicated IAM Admin account. Removal is pending replacement-access and recovery checks. |
 | IAM Admin | Account and permanent Global Administrator assignment | **Keep account; remove permanent Global Administrator after testing** | Routine admin work remains necessary. Retain current privileges until the proposed PIM roles and emergency recovery access have been tested. |
 
-All seven accounts flagged for missing job details now have a recorded decision. The five new test accounts were under 90 days old at the evidence date; blank sign-in dates alone did not justify removal. Keeping their memberships does not resolve the missing group-owner and account-purpose documentation findings. A group name alone does not prove privileged access. HR-Admins membership was verified, but its role assignments and resource permissions were outside the scope of this review.
+All seven accounts flagged for missing job details now have a recorded decision. The five new test accounts were under 90 days old at the evidence date; blank sign-in dates alone did not justify removal. Simulated job roles are documented here, but F03 remains open until the missing job title, department and manager attributes are populated as appropriate in Entra ID and verified by rerunning the report. F02 remains open until group owners are assigned and verified. A group name alone does not prove privileged access. HR-Admins membership was verified, but its role assignments and resource permissions were outside the scope of this review.
 
 **Review status:** Review complete. Remediation pending. The read-only script made no access changes.
 
@@ -133,6 +133,8 @@ All seven accounts flagged for missing job details now have a recorded decision.
 
 **Status:** Proposed; not implemented.
 
+**Remediation exception (14 December 2026):** F01 exceeds the proposed 24-hour target measured from the 12 December review. Existing privileges are temporarily retained to prevent administrative lockout until replacement access is tested. The security risk remains open; removal and verification must follow as soon as replacement access is confirmed.
+
 | Metric | Review baseline (12 December 2026) | Proposed state |
 |---|---:|---:|
 | Enabled accounts | 7 | 9 |
@@ -140,8 +142,8 @@ All seven accounts flagged for missing job details now have a recorded decision.
 | Dedicated emergency access accounts | 0 | 2 |
 | Permanent Global Administrators for routine administration | 2 | 0 |
 
-- **Emergency access:** Two cloud-only accounts with permanent Global Administrator roles, phishing-resistant authentication (FIDO2 security keys or certificates), exclusion from Conditional Access policies that restrict sign-in, sign-in alerts and validation at least every 90 days.
-- **Routine administration:** Confirm IAM Admin's duties before assigning PIM-eligible User Administrator and Groups Administrator roles. Require MFA, justification and time-limited activation. Use independent approval in production where appropriate.
+- **Emergency access:** Two cloud-only accounts with permanent Global Administrator roles, phishing-resistant authentication (FIDO2 security keys or certificates), membership in a dedicated `EmergencyAccess` security group excluded from Conditional Access policies that could block or restrict sign-in, sign-in alerts and validation at least every 90 days.
+- **Routine administration:** Confirm IAM Admin's duties before assigning PIM-eligible User Administrator and Groups Administrator roles. Require MFA, justification and a maximum activation duration of one hour. No approval requirement on activation in this solo lab because no independent approver is available. Use independent approval in production where appropriate and retain tested emergency access.
 - **Recovery and role management:** An existing authorised administrator must configure and test replacement access first. Verify IAM Admin's sign-in, role activation and required tasks, and test both emergency accounts before removing permanent Global Administrator from the existing accounts. Plan ongoing role management through an authorised Privileged Role Administrator, not routine use of emergency accounts.
 
 **Microsoft Learn references:** [Emergency access accounts](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access) · [PIM deployment guidance](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-deployment-plan) · [PIM role settings](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-how-to-change-default-settings).
