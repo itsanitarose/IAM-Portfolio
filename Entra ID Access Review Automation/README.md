@@ -102,7 +102,7 @@ Records must be encrypted, access-restricted and protected against unauthorised 
 |---|---|---|---|---|
 | F01 · [Two permanent Global Administrator assignments](./Reports/administrative-roles.csv) | **High** | Standing tenant-wide privileges increase the impact of account compromise. | Test narrower or time-limited roles and verify emergency access before removing permanent privileges. | Open |
 | F02 · [Two groups without owners](./Reports/group-access.csv) | **Medium** | No assigned group owner is accountable for validating continued access. | Assign accountable owners to HR-Admins and Finance-Readers. | Open |
-| F03 · [Missing job details for all seven accounts](./Reports/access-alignment.csv) | **Medium** | Missing department, job title and manager details make access alignment harder to verify. | Document account purpose, duties and accountable owners; validate access against them. | Open |
+| F03 · [Missing job details for all seven accounts](./Reports/access-alignment.csv) | **Medium** | Missing department, job title and manager details make access alignment harder to verify. | Document job role, duties and accountable owners; validate access against them. | Open |
 
 Severity reflects my assessment of the potential security impact in this lab. Open findings have not yet been remediated.
 
