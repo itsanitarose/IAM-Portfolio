@@ -124,7 +124,7 @@ Severity reflects my assessment of the potential security impact in this lab. Op
 | Anita Rose (external account) | Permanent Global Administrator assignment | **Remove role; retain account** | Routine administration is moving to the dedicated IAM Admin account. Removal is pending replacement-access and recovery checks. |
 | IAM Admin | Account and permanent Global Administrator assignment | **Keep account; remove permanent Global Administrator after testing** | Routine admin work remains necessary. Retain current privileges temporarily until narrower, time-limited access is tested. |
 
-All seven accounts flagged for missing job details now have a recorded decision. The five new test accounts were under 90 days old at the evidence date; blank sign-in dates alone did not justify removal. Keeping their memberships does not resolve the missing group-owner and account-purpose documentation findings. A group name alone does not prove privileged access. HR-Admins has two verified members, but its role assignments and resource permissions were not assessed. Its effective permissions remain unverified.
+All seven accounts flagged for missing job details now have a recorded decision. The five new test accounts were under 90 days old at the evidence date; blank sign-in dates alone did not justify removal. Keeping their memberships does not resolve the missing group-owner and account-purpose documentation findings. A group name alone does not prove privileged access. HR-Admins membership was verified, but its role assignments and resource permissions were outside the scope of this review.
 
 **Review status:** Review complete. Remediation pending. The read-only script made no access changes.
 
