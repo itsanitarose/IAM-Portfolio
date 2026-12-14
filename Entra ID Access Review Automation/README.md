@@ -179,13 +179,21 @@ I tested each check separately before running the [full script](./Entra-Access-R
 
 ## What I Learned
 
-My initial plan was to reuse the inactive account report I developed in Week 4. However, that script was designed for on-premises Active Directory, while this review takes place in Microsoft Entra ID.
+This project changed the way I think about access reviews.
 
-I could manually export the identity data from Entra ID and analyse it using PowerShell. For a small lab like mine, that would be perfectly reasonable. But what if I were reviewing access for thousands of employees every month?
+Collecting evidence is relatively easy. Making a defensible access decision is much harder. Knowing who has access is only the starting point. What can they actually do with that access? Why do they need it? And what could happen if I remove it?
 
-I decided to adapt my existing reporting logic using Microsoft Graph PowerShell so the data can be collected directly from Entra ID.
+That last question made me reconsider my own remediation process. I'd set a 24-hour deadline for removing unnecessary privileged access, but doing so before testing alternative access could lock me out of my tenant. I had to weigh the risk of keeping access against the risk of removing it and document why the exception was necessary.
 
-This helped me understand the importance of choosing tools based on the environment, the size of the organisation and how often a task needs to be performed.
+I found myself questioning my review frequency too. I initially planned monthly reviews for privileged accounts and quarterly reviews for standard users. After reading [Microsoft's guidance](https://learn.microsoft.com/en-us/entra/id-governance/deploy-access-reviews), I realised that reviewing access too frequently could reduce the quality of decisions. I revised my schedule to quarterly and six-monthly reviews.
+
+I'm learning to question not only the access people have, but also the controls I design and the decisions I make.
+
+Beyond the governance side, I really enjoyed building the automation. What surprised me most was the flexibility of Microsoft Graph combined with PowerShell. I could retrieve the data I needed, apply my own logic and turn it into structured reports.
+
+Organising the script into individual checks was particularly satisfying. Each check has a clear purpose, making it easier to understand, troubleshoot and extend. If someone else needed to maintain the script or add another check, they could easily see where to start.
+
+It made me appreciate the value of writing code that others can work with, not just code that works.
 
 ## What I'd Improve
 
