@@ -2,6 +2,8 @@
 
 **Lab Environment:** `Microsoft Entra ID (P2)` · `PowerShell` · `Microsoft Graph`
 
+**Tenant Scope:** 7 enabled accounts · 5 test users · 2 Global Administrators
+
 I designed the review process, automated evidence collection with PowerShell and Microsoft Graph, and recorded what access to keep or remove.
 
 [PowerShell script](./Entra-Access-Review.ps1) · [CSV reports](./Reports/) · [How the automation works](#how-the-automation-works)
