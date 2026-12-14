@@ -106,7 +106,7 @@ Records must be encrypted, access-restricted and protected against unauthorised 
 
 Severity reflects my assessment of the potential security impact in this lab. Open findings have not yet been remediated.
 
-**Account activity:** [Report](./Reports/account-activity.csv). Five accounts had blank sign-in dates, but none met the 90-day inactivity threshold. Retain them for confirmed lab scenarios and review continued need as the lab expands.
+**Account activity:** [Report](./Reports/account-activity.csv). Five accounts had blank sign-in dates, but none met the 90-day inactivity threshold. Retain them based on the simulated job roles and access needs documented below.
 
 ### Keep or Remove decisions
 
