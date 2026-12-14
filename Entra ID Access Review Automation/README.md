@@ -2,7 +2,7 @@
 
 **Lab Environment:** `Microsoft Entra ID (P2)` · `PowerShell` · `Microsoft Graph`
 
-**Tenant Scope:** 7 enabled accounts · 5 test users · 2 Global Administrators
+**Tenant Scope (12 December 2026):** 7 enabled accounts · 5 test users · 2 Global Administrators
 
 I designed the review process, automated evidence collection with PowerShell and Microsoft Graph, and recorded what access to keep or remove.
 
@@ -100,7 +100,7 @@ Records must be encrypted, access-restricted and protected against unauthorised 
 
 | Finding | Severity | Why | Recommendation | Status |
 |---|---|---|---|---|
-| F01 · [Two permanent Global Administrator assignments](./Reports/administrative-roles.csv) | **High** | Standing tenant-wide privileges increase the impact of account compromise. | Test narrower or time-limited roles and verify emergency access before removing permanent privileges. | Open |
+| F01 · [Two permanent Global Administrator assignments](./Reports/administrative-roles.csv) | **High** | Standing tenant-wide privileges increase the impact of account compromise. | Create and test two cloud-only emergency access accounts. Validate PIM-eligible User Administrator and Groups Administrator roles for IAM Admin before removing permanent Global Administrator from Anita Rose (external) and IAM Admin. See the [proposed F01 remediation](#proposed-f01-remediation). | Open |
 | F02 · [Two groups without owners](./Reports/group-access.csv) | **Medium** | No assigned group owner is accountable for validating continued access. | Assign accountable owners to HR-Admins and Finance-Readers. | Open |
 | F03 · [Missing job details for all seven accounts](./Reports/access-alignment.csv) | **Medium** | Missing department, job title and manager details make access alignment harder to verify. | Document job role, duties and accountable owners; validate access against them. | Open |
 
@@ -122,12 +122,29 @@ Severity reflects my assessment of the potential security impact in this lab. Op
 | Emma Clarke | Account and HR-Admins membership | **Keep** | HR Officer needs access to maintain employee records; membership verified. |
 | Olivia Brown | Account and HR-Admins membership | **Keep** | HR Administrator needs access to manage onboarding and employee records; membership verified. |
 | Anita Rose (external account) | Permanent Global Administrator assignment | **Remove role; retain account** | Routine administration is moving to the dedicated IAM Admin account. Removal is pending replacement-access and recovery checks. |
-| IAM Admin | Account and permanent Global Administrator assignment | **Keep account; remove permanent Global Administrator after testing** | Routine admin work remains necessary. Retain current privileges temporarily until narrower, time-limited access is tested. |
+| IAM Admin | Account and permanent Global Administrator assignment | **Keep account; remove permanent Global Administrator after testing** | Routine admin work remains necessary. Retain current privileges until the proposed PIM roles and emergency recovery access have been tested. |
 
 All seven accounts flagged for missing job details now have a recorded decision. The five new test accounts were under 90 days old at the evidence date; blank sign-in dates alone did not justify removal. Keeping their memberships does not resolve the missing group-owner and account-purpose documentation findings. A group name alone does not prove privileged access. HR-Admins membership was verified, but its role assignments and resource permissions were outside the scope of this review.
 
 **Review status:** Review complete. Remediation pending. The read-only script made no access changes.
 
+
+### Proposed F01 Remediation
+
+**Status:** Proposed; not implemented.
+
+| Metric | Review baseline (12 December 2026) | Proposed state |
+|---|---:|---:|
+| Enabled accounts | 7 | 9 |
+| Permanent Global Administrators | 2 | 2 |
+| Dedicated emergency access accounts | 0 | 2 |
+| Permanent Global Administrators for routine administration | 2 | 0 |
+
+- **Emergency access:** Two cloud-only accounts with permanent Global Administrator roles, phishing-resistant authentication (FIDO2 security keys or certificates), exclusion from Conditional Access policies that restrict sign-in, sign-in alerts and validation at least every 90 days.
+- **Routine administration:** Confirm IAM Admin's duties before assigning PIM-eligible User Administrator and Groups Administrator roles. Require MFA, justification and time-limited activation. Use independent approval in production where appropriate.
+- **Recovery and role management:** An existing authorised administrator must configure and test replacement access first. Verify IAM Admin's sign-in, role activation and required tasks, and test both emergency accounts before removing permanent Global Administrator from the existing accounts. Plan ongoing role management through an authorised Privileged Role Administrator, not routine use of emergency accounts.
+
+**Microsoft Learn references:** [Emergency access accounts](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access) · [PIM deployment guidance](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-deployment-plan) · [PIM role settings](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-how-to-change-default-settings).
 
 ## 3. Access Review Automation
 
