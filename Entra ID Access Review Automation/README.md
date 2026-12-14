@@ -13,7 +13,7 @@ On 12 December 2026, I ran the script against seven enabled lab accounts. It fou
 ## 1. Access Review Process Design
 
 <details>
-<summary><b>View the proposed review process</b></summary>
+<summary><b>Click to view the proposed review process</b></summary>
 
 #### 1. Review Scope
 
