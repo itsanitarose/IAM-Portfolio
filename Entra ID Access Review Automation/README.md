@@ -2,7 +2,7 @@
 
 **Lab Environment:** `Microsoft Entra ID (P2)` · `PowerShell` · `Microsoft Graph`
 
-I built a read-only PowerShell script to collect evidence for recurring access reviews in Microsoft Entra ID. It checks account activity, group ownership, administrative roles and the job details reviewers need to assess access.
+I designed the review process, automated evidence collection with PowerShell and Microsoft Graph, and recorded what access to keep or remove.
 
 [PowerShell script](./Entra-Access-Review.ps1) · [CSV reports](./Reports/) · [How the automation works](#how-the-automation-works)
 
@@ -11,8 +11,6 @@ I built a read-only PowerShell script to collect evidence for recurring access r
 On 12 December 2026, I ran the script against seven enabled lab accounts. It found **two permanent Global Administrator assignments** and **two groups without owners**. No account met the 90-day inactivity threshold.
 
 ## 1. Access Review Process Design
-
-Designed a risk-based user access review process covering review frequency, accountability, certification decisions and remediation requirements.
 
 <details>
 <summary><b>View the proposed review process</b></summary>
