@@ -110,6 +110,8 @@ Severity reflects my assessment of the potential security impact in this lab. Op
 
 ### Keep or Remove decisions
 
+**Decision status:** Decisions recorded; recommended access changes not yet executed.
+
 **Evidence date:** 12 December 2026. **Decision record completed:** 14 December 2026. **Reviewer:** Anita Rose, lab owner. Decisions combine the original reports with my confirmation that the five test accounts and their memberships remain needed for current scenarios and planned expansion.
 
 | Account | Access reviewed | Decision | Reason and follow-up |
