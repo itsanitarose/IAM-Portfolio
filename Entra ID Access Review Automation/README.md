@@ -124,7 +124,7 @@ Severity reflects my assessment of the potential security impact in this lab. Op
 
 All seven accounts flagged for missing job details now have a recorded decision. The five new test accounts were under 90 days old at the evidence date; blank sign-in dates alone did not justify removal. Keeping their memberships does not resolve the missing group-owner and account-purpose documentation findings. A group name alone does not prove privileged access.
 
-**Review status:** Review complete. Recommended access changes remain pending. The read-only script made no access changes.
+**Review status:** Review complete. Remediation pending. The read-only script made no access changes.
 
 
 ## 3. Access Review Automation
