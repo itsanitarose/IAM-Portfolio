@@ -33,9 +33,8 @@ Run the read-only Graph PowerShell script and retain its four dated CSV reports 
 
 | Review Type | Frequency |
 |---|---|
-| Standard user access | Quarterly |
-| Privileged access review | Monthly |
-| Privileged access recertification | Quarterly |
+| Standard user access | Every six months |
+| Privileged access review | Quarterly |
 | Event-driven review | Role changes, access expiry or changes in risk |
 
 Review frequency is based on access sensitivity and potential business impact. In a production environment, the schedule would also consider regulatory requirements, data sensitivity and operational needs.
