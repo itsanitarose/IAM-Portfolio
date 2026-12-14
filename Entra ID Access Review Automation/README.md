@@ -112,15 +112,15 @@ Severity reflects my assessment of the potential security impact in this lab. Op
 
 **Decision status:** Decisions recorded; recommended access changes not yet executed.
 
-**Evidence date:** 12 December 2026. **Decision record completed:** 14 December 2026. **Reviewer:** Anita Rose, lab owner. Decisions use the original reports and confirmed lab group memberships. The individual test purposes below are proposed allocations for future testing, not completed test results.
+**Evidence date:** 12 December 2026. **Decision record completed:** 14 December 2026. **Reviewer:** Anita Rose, lab owner. Decisions use the original reports, verified group memberships and simulated business roles. Group membership is verified; the permissions granted by each group still need validation.
 
 | Account | Access reviewed | Decision | Reason and follow-up |
 |---|---|---|---|
-| Alice Morgan | Account and Finance-Readers membership | **Keep** | CA001 test: Finance user with MFA satisfied and a compliant device. |
-| James Wilson | Account and Finance-Readers membership | **Keep** | CA001 test: Finance user with a non-compliant device. |
-| Sarah Mitchell | Account and Finance-Readers membership | **Keep** | CA001 test: Finance user requiring an MFA action. |
-| Emma Clarke | Account and HR-Admins membership | **Keep** | CA001 scope test: HR user outside the Finance policy. |
-| Olivia Brown | Account and HR-Admins membership | **Keep** | Group membership review test: HR account used to assess access after a simulated role change. |
+| Alice Morgan | Account and Finance-Readers membership | **Keep** | Finance Analyst needs read access to financial reports; membership verified. |
+| James Wilson | Account and Finance-Readers membership | **Keep** | Accounts Assistant needs read access to invoice and payment records; membership verified. |
+| Sarah Mitchell | Account and Finance-Readers membership | **Keep** | Finance Manager needs read access to budgets and expenditure reports; membership verified. |
+| Emma Clarke | Account and HR-Admins membership | **Keep** | HR Officer needs access to maintain employee records; membership verified. |
+| Olivia Brown | Account and HR-Admins membership | **Keep** | HR Administrator needs access to manage onboarding and employee records; membership verified. |
 | Anita Rose (external account) | Permanent Global Administrator assignment | **Remove role; retain account** | Routine administration is moving to the dedicated IAM Admin account. Removal is pending replacement-access and recovery checks. |
 | IAM Admin | Account and permanent Global Administrator assignment | **Keep account; remove permanent Global Administrator after testing** | Routine admin work remains necessary. Retain current privileges temporarily until narrower, time-limited access is tested. |
 
