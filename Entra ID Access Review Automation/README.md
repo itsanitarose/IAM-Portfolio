@@ -197,7 +197,10 @@ It made me appreciate the value of writing code that others can work with, not j
 
 ## What I'd Improve
 
-I’d add owner names and stable account IDs to the reports so reviewers can track changes even when display names change. I’d also report role assignments that don’t match a user, since the current script skips them.
+- Explore Microsoft Entra ID Governance to manage recurring access reviews, certification decisions and remediation.
+- Compare reports across review cycles to identify changes in access.
+- Include object IDs and group owner names to improve traceability.
+- Implement the proposed remediation and verify its effectiveness.
 
 ---
 
