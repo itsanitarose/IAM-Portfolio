@@ -96,12 +96,17 @@ Records must be encrypted, access-restricted and protected against unauthorised 
 
 ## 2. Lab Review: Findings and Decisions
 
-| Evidence | My assessment | Recommended next step |
-|---|---|---|
-| [Administrative roles](./Reports/administrative-roles.csv) | Anita Rose and IAM Admin both held Global Administrator permanently. I’d review these assignments first. | Review the tasks performed through each admin account. Test whether narrower or time-limited roles cover routine work, and verify emergency access before removing permanent Global Administrator assignments. |
-| [Group access](./Reports/group-access.csv) | Neither HR-Admins nor Finance-Readers had an assigned owner to confirm membership. | Record accountable group owners. I confirmed the current memberships support the intended lab scenarios; directory owner assignments remain outstanding. |
-| [Access alignment](./Reports/access-alignment.csv) | Missing job details left me unable to confirm whether access matched responsibilities. | Record each test account's intended purpose and group. For admin accounts, record the accountable person and administrative duties. Workplace reviews would validate these with managers and resource owners. |
-| [Account activity](./Reports/account-activity.csv) | Five blank sign-in dates warranted a check on account age. None justified a stale account flag. | Retain the accounts for confirmed lab scenarios and review continued need as the lab expands. |
+### Findings and Recommendations
+
+| Finding | Severity | Why | Recommendation | Status |
+|---|---|---|---|---|
+| F01 · [Two permanent Global Administrator assignments](./Reports/administrative-roles.csv) | **High** | Standing tenant-wide privileges increase the impact of account compromise. | Test narrower or time-limited roles and verify emergency access before removing permanent privileges. | Open |
+| F02 · [Two groups without owners](./Reports/group-access.csv) | **Medium** | No assigned group owner is accountable for validating continued access. | Assign accountable owners to HR-Admins and Finance-Readers. | Open |
+| F03 · [Missing job details for all seven accounts](./Reports/access-alignment.csv) | **Medium** | Missing department, job title and manager details make access alignment harder to verify. | Document account purpose, duties and accountable owners; validate access against them. | Open |
+
+Severity reflects my assessment of the potential security impact in this lab. Open findings have not yet been remediated.
+
+**Account activity:** [Report](./Reports/account-activity.csv). Five accounts had blank sign-in dates, but none met the 90-day inactivity threshold. Retain them for confirmed lab scenarios and review continued need as the lab expands.
 
 ### Keep or Remove decisions
 
