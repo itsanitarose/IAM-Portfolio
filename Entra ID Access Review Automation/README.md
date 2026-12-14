@@ -10,23 +10,86 @@ I built a read-only PowerShell script to collect evidence for recurring access r
 
 On 12 December 2026, I ran the script against seven enabled lab accounts. It found **two permanent Global Administrator assignments** and **two groups without owners**. No account met the 90-day inactivity threshold.
 
-## 1. Access Review Process
+## 1. Access Review Process Design
 
-**Scope and schedule:** Review account activity, security groups, administrative roles and access purpose. Review standard access quarterly, privileged access monthly, and affected access after role changes or expiry. Investigate accounts inactive for 90 days; check creation dates before treating blank sign-ins as stale. Service principals and managed identities are outside this script's current coverage.
+Designed a risk-based user access review process covering review frequency, accountability, certification decisions and remediation requirements.
 
-**Reviewer:** In this solo lab, I act as reviewer and administrator and record my own decisions. This does not demonstrate independent certification. In a workplace, managers and resource owners confirm business need, an independent authorised reviewer assesses privileged access, and IAM implements the decisions.
+<details>
+<summary><b>View the proposed review process</b></summary>
 
-| Stage | Action and output |
+#### 1. Review Scope
+
+The review focuses on user access within the existing Microsoft Entra ID environment.
+
+- User account status and activity.
+- Security group memberships.
+- Administrative role assignments.
+- Access alignment with current job responsibilities.
+- Continued business justification for existing permissions.
+
+Run the read-only Graph PowerShell script and retain its four dated CSV reports as the review baseline. Check account creation dates before treating blank sign-ins as stale. Service principals and managed identities are outside the script's current coverage.
+
+#### 2. Review Frequency
+
+| Review Type | Frequency |
 |---|---|
-| **Scope** | List accounts, groups and roles to review, the reviewer and due date. |
-| **Extract** | Run the read-only Graph PowerShell script. Retain the four dated CSV reports as the review baseline. |
-| **Review** | Record **Keep** or **Remove**, the specific access, reason and reviewer for every flagged account. Check account purpose, membership, activity and role duration. Investigate missing evidence; mark any temporary retention and follow-up explicitly. |
-| **Remediate** | Implement removal decisions after checking dependencies and recovery access. Track unfinished changes separately from completed review decisions. |
-| **Evidence** | Rerun the reports after changes, test the intended access and retain decisions, timestamps and before-and-after evidence. Close a removal only after verification. |
+| Standard user access | Quarterly |
+| Privileged access review | Monthly |
+| Privileged access recertification | Quarterly |
+| Event-driven review | Role changes, access expiry or changes in risk |
 
-**Proposed removal targets:** Terminated accounts at the effective exit time, or immediately if found later; unnecessary privileges within 24 hours after validating recovery; excessive standard access within five working days; temporary access at expiry. Record delays and interim safeguards. Suspected compromise needs immediate containment.
+Review frequency is based on access sensitivity and potential business impact. In a production environment, the schedule would also consider regulatory requirements, data sensitivity and operational needs.
 
-**Evidence handling:** Keep sanitised examples in this portfolio. In production, retain access-restricted, tamper-protected records for the organisation's approved retention period. The targets above describe the proposed process, not deadlines already achieved in this lab.
+#### 3. Review Ownership
+
+| Role | Responsibility |
+|---|---|
+| Line Manager | Confirm access aligns with current job responsibilities. |
+| Resource Owner | Validate business justification for access to their resources. |
+| CISO or Delegated Security Owner | Certify privileged access. |
+| IAM Analyst | Coordinate reviews, implement approved changes and verify outcomes. |
+
+In a workplace, access retained outside an employee's current role requires approval from both the line manager and resource owner. Privileged access must be reviewed by an independent, authorised reviewer.
+
+In this solo lab, I perform the reviewer and administrator roles and record my own decisions based on the intended account use.
+
+#### 4. Access Decision Criteria
+
+| Decision | Criteria |
+|---|---|
+| Keep / Certify | Access aligns with current responsibilities and has a confirmed justification. |
+| Remove / Revoke | Access is no longer required, authorised or appropriate. |
+| Escalate | Justification is unclear, ownership is unconfirmed or removal could disrupt critical operations. |
+
+Record the specific access, decision, reason and reviewer for every flagged account. Investigate missing evidence and document any temporary retention and follow-up.
+
+Temporary access requires documented approval and an expiry date. High-risk access with unclear justification must be prioritised for investigation before a final decision is made.
+
+#### 5. Remediation Deadlines
+
+| Scenario | Deadline | Required Action |
+|---|---|---|
+| Confirmed terminated employee | At the effective termination time. Immediately if discovered afterwards. | Disable account, revoke sessions and investigate post-termination activity. |
+| Unnecessary privileged access | Within 24 hours | Validate dependencies and alternative administrative access before revoking privileges. |
+| Excessive standard user access | Within 5 working days | Remove unjustified permissions and verify the resulting access. |
+| Expired temporary access | At expiry | Automatically revoke additional permissions and verify removal within 1 hour. |
+
+These are proposed process targets. Record delays and interim safeguards. Suspected account compromise requires immediate escalation and containment, regardless of the standard deadline.
+
+#### 6. Evidence Retention
+
+| Evidence | Purpose |
+|---|---|
+| Access inventory | Establish access before the review using the dated CSV reports. |
+| Review decisions | Record decisions, justification and the reviewer. |
+| Remediation records | Document changes, timestamps and responsible individuals. |
+| Verification results | Compare reports after changes and test that the intended access works. |
+
+Keep sanitised examples in this portfolio. In production, retain records for the organisation's approved legal and contractual retention period.
+
+Records must be encrypted, access-restricted and protected against unauthorised modification. Reviewers must not be able to alter completed certification records.
+
+</details>
 
 ### Review Workflow
 
