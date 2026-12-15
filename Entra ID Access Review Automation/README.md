@@ -8,6 +8,9 @@ I designed the review process, automated evidence collection with PowerShell and
 
 [PowerShell script](./Entra-Access-Review.ps1) · [CSV reports](./Reports/) · [How the automation works](#how-the-automation-works)
 
+<BR>
+
+
 ## Results at a Glance
 
 On 12 December 2026, I ran the script against seven enabled lab accounts. It found **two permanent Global Administrator assignments (High)**, **two groups without owners (Medium)** and **missing job details for all seven accounts (Medium)**. No account met the 90-day inactivity threshold. Remediation remains pending.
@@ -96,6 +99,9 @@ Records must be encrypted, access-restricted and protected against unauthorised 
 
 The diagram shows the proposed process, including remediation and verification. The lab review is complete; remediation remains pending.
 
+<BR>
+
+
 ## 2. Lab Review: Findings and Decisions
 
 ### Findings and Recommendations
@@ -150,6 +156,8 @@ All seven accounts flagged for missing job details now have a recorded decision.
 
 **Microsoft Learn references:** [Emergency access accounts](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access) · [PIM deployment guidance](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-deployment-plan) · [PIM role settings](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-how-to-change-default-settings).
 
+<BR>
+
 ## 3. Access Review Automation
 
 ### The Thinking Behind the Script
@@ -178,6 +186,9 @@ I tested each check separately before running the [full script](./Entra-Access-R
 | [![Job details](./Screenshots/05-access-alignment-review.webp)](./Screenshots/05-access-alignment-review.webp) | **Job details**<br><br>All seven accounts lacked a department, job title and manager. The script checks whether that information is available. A reviewer still has to compare access with actual duties. |
 | [![Full script run](./Screenshots/06-complete-access-review-report.webp)](./Screenshots/06-complete-access-review-report.webp) | **Full script run**<br><br>I ran all four checks together. The script displayed the results and saved the reports in a timestamped folder. It made no changes to Entra ID. |
 | [![CSV exports](./Screenshots/07-csv-report-generation.webp)](./Screenshots/07-csv-report-generation.webp) | **CSV exports**<br><br>I listed the files in the output folder to confirm that each check produced its own CSV. The links below open the reports from this run. |
+
+<BR>
+
 
 ## What I Learned
 
