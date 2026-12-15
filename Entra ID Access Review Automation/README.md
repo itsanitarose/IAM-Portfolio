@@ -15,6 +15,8 @@ I designed the review process, automated evidence collection with PowerShell and
 
 On 12 December 2026, I ran the script against seven enabled lab accounts. It found **two permanent Global Administrator assignments (High)**, **two groups without owners (Medium)** and **missing job details for all seven accounts (Medium)**. No account met the 90-day inactivity threshold. Remediation remains pending.
 
+<BR>
+
 ## 1. Access Review Process Design
 
 <details>
@@ -93,6 +95,9 @@ Records must be encrypted, access-restricted and protected against unauthorised 
 
 </details>
 
+<BR>
+
+
 ### Review Workflow
 
 ![Proposed access review process: scope, extract, review, remediate and evidence.](./Diagrams/review-process.svg)
@@ -116,6 +121,8 @@ Severity reflects my assessment of the potential security impact in this lab. Op
 
 **Account activity:** [Report](./Reports/account-activity.csv). Five accounts had blank sign-in dates, but none met the 90-day inactivity threshold. Retain them based on the simulated job roles and access needs documented below.
 
+<BR>
+
 ### Keep or Remove decisions
 
 **Decision status:** Decisions recorded; recommended access changes not yet executed.
@@ -136,6 +143,7 @@ All seven accounts flagged for missing job details now have a recorded decision.
 
 **Review status:** Review complete. Remediation pending. The read-only script made no access changes.
 
+<BR>
 
 ### Proposed F01 Remediation
 
@@ -149,6 +157,8 @@ All seven accounts flagged for missing job details now have a recorded decision.
 | Permanent Global Administrators | 2 | 2 |
 | Dedicated emergency access accounts | 0 | 2 |
 | Permanent Global Administrators for routine administration | 2 | 0 |
+
+<BR>
 
 - **Emergency access:** Two cloud-only accounts with permanent Global Administrator roles, phishing-resistant authentication (FIDO2 security keys or certificates), membership in a dedicated `EmergencyAccess` security group excluded from Conditional Access policies that could block or restrict sign-in, sign-in alerts and validation at least every 90 days.
 - **Routine administration:** Confirm IAM Admin's duties before assigning PIM-eligible User Administrator and Groups Administrator roles. Require MFA, justification and a maximum activation duration of one hour. No approval requirement on activation in this solo lab because no independent approver is available. Use independent approval in production where appropriate and retain tested emergency access.
@@ -170,6 +180,9 @@ Every check must have a reason to exist. Before writing the script, I defined th
 | Security group memberships and ownership | Who has access, and who is accountable for it? | Access may remain without proper oversight. |
 | Administrative role assignments | Does this person need this level of privilege all the time? | Permanent privileges increase the impact of account compromise. |
 | Access alignment with current job responsibilities | Does this person's access reflect the work they actually do? | Inappropriate access may go unnoticed when identity information is missing or outdated. |
+
+
+<BR>
 
 ### How the Automation Works
 
@@ -207,6 +220,9 @@ Beyond the governance side, I really enjoyed building the automation. What surpr
 Organising the script into individual checks was particularly satisfying. Each check has a clear purpose, making it easier to understand, troubleshoot and extend. If someone else needed to maintain the script or add another check, they could easily see where to start.
 
 It made me appreciate the value of writing code that others can work with, not just code that works.
+
+
+<BR>
 
 ## What I'd Improve
 
