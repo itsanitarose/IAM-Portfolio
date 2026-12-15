@@ -139,6 +139,8 @@ Severity reflects my assessment of the potential security impact in this lab. Op
 | Anita Rose (external account) | Permanent Global Administrator assignment | **Remove role; retain account** | Routine administration is moving to the dedicated IAM Admin account. Removal is pending replacement-access and recovery checks. |
 | IAM Admin | Account and permanent Global Administrator assignment | **Keep account; remove permanent Global Administrator after testing** | Routine admin work remains necessary. Retain current privileges until the proposed PIM roles and emergency recovery access have been tested. |
 
+<BR>
+
 All seven accounts flagged for missing job details now have a recorded decision. The five new test accounts were under 90 days old at the evidence date; blank sign-in dates alone did not justify removal. Simulated job roles are documented here, but F03 remains open until the missing job title, department and manager attributes are populated as appropriate in Entra ID and verified by rerunning the report. F02 remains open until group owners are assigned and verified. A group name alone does not prove privileged access. HR-Admins membership was verified, but its role assignments and resource permissions were outside the scope of this review.
 
 **Review status:** Review complete. Remediation pending. The read-only script made no access changes.
