@@ -92,7 +92,9 @@ Records must be encrypted, access-restricted and protected against unauthorised 
 
 ### Review Workflow
 
-![Access review process from scope and extraction to keep or remove decisions, remediation, verification and retained evidence.](./Diagrams/review-process.svg)
+![Proposed access review process: scope, extract, review, remediate and evidence.](./Diagrams/review-process.svg)
+
+The diagram shows the proposed process, including remediation and verification. The lab review is complete; remediation remains pending.
 
 ## 2. Lab Review: Findings and Decisions
 
